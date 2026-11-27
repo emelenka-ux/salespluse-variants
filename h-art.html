@@ -57,7 +57,7 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .art{position:relative;height:600px;margin-top:-40px}
 .art .disc{position:absolute;left:8%;top:22%;width:330px;height:330px;border-radius:50%;background:var(--lime)}
 .art .arch{position:absolute;left:22%;top:4%;width:62%;height:96%;border-radius:999px 999px 0 0;overflow:hidden;background:#d9d6d0}
-.art .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05);transform:scale(1.08)}
+.art .arch img{width:100%;height:100%;object-fit:cover;object-position:58% 30%;filter:grayscale(1) contrast(1.05);transform:scale(1.08)}
 .art .lily{position:absolute;right:2%;bottom:6%;width:200px;height:200px;border-radius:50%;overflow:hidden;border:8px solid var(--paper)}
 .art .lily img{width:100%;height:100%;object-fit:cover}
 .art svg.orbit{position:absolute;left:-6%;top:6%;width:112%;height:90%;overflow:visible;pointer-events:none}
@@ -88,7 +88,7 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 /* how */
 .how{display:grid;grid-template-columns:1fr 1fr .95fr;gap:36px;padding:10px 56px 70px;align-items:center}
 .limecard{position:relative;border-radius:var(--r);background:var(--lime);aspect-ratio:1.15/1;overflow:hidden}
-.limecard img{position:absolute;left:4%;bottom:-6%;width:84%;height:108%;object-fit:cover;object-position:50% 15%;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;border-radius:0 0 0 0}
+.limecard img{position:absolute;left:4%;bottom:-6%;width:84%;height:108%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;border-radius:0 0 0 0}
 .limecard svg.orbit{position:absolute;inset:6% -10% 0 2%;width:110%;height:90%;overflow:visible}
 .limecard .spark{position:absolute;right:20%;top:16%;width:30px;height:30px}
 .how h2{font-size:clamp(30px,2.8vw,40px);line-height:1.06;margin:16px 0 14px}
@@ -181,8 +181,8 @@ footer .fl a:hover{color:#fff}
   </div>
   <div class="art" id="art">
     <div class="disc"></div>
-    <div class="arch"><img src="https://images.unsplash.com/photo-1601887389937-0b02c26b602c?w=1100&q=80&auto=format&fit=crop" alt="Мраморная статуя"></div>
-    <div class="lily"><img src="https://images.unsplash.com/photo-1501973931234-5ac2964cd94a?w=500&q=80&auto=format&fit=crop" alt="Белая лилия"></div>
+    <div class="arch"><img src="https://images.unsplash.com/photo-1682669328101-3a0f8a12d06d?w=1100&q=80&auto=format&fit=crop" alt="Девушка работает за ноутбуком у окна"></div>
+    <div class="lily"><img src="https://images.unsplash.com/photo-1554080353-a576cf803bda?w=500&q=80&auto=format&fit=crop" alt="Фотограф с камерой"></div>
     <svg class="orbit" viewBox="0 0 600 520" fill="none"><ellipse cx="300" cy="270" rx="292" ry="150" transform="rotate(-14 300 270)" stroke="#121212" stroke-width="1"/></svg>
     <svg class="spark" style="left:6%;top:56%"><use href="#star"/></svg>
     <div class="chip"><span class="ic"><svg><use href="#star"/></svg></span><span><b>Пилот открыт</b><small>бесплатно до запуска</small></span></div>
@@ -204,7 +204,7 @@ footer .fl a:hover{color:#fff}
 
 <section class="how" id="how">
   <div class="limecard">
-    <img src="https://images.unsplash.com/photo-1609856699475-6fc22afa6d31?w=900&q=80&auto=format&fit=crop" alt="Мраморная статуя на салатовом фоне">
+    <img src="https://images.unsplash.com/photo-1744686909434-fd158fca1c35?w=900&q=80&auto=format&fit=crop" alt="Дизайнер за работой">
     <svg class="orbit" viewBox="0 0 500 420" fill="none"><ellipse cx="250" cy="230" rx="240" ry="120" transform="rotate(12 250 230)" stroke="#121212" stroke-width="1"/></svg>
     <svg class="spark"><use href="#star"/></svg>
   </div>
@@ -215,10 +215,10 @@ footer .fl a:hover{color:#fff}
     <a class="pill line" href="https://app.salespluse.ru">Открыть демо <span class="ar"><svg><use href="#arr"/></svg></span></a>
   </div>
   <div class="steps">
-    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1783923762672-436316a41c6d?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Контакт<small>записали за полминуты</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
-    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1670813885725-e3c5391dcd31?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Договорённость<small>следующий шаг в плане</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
-    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1486102515046-44130769cb25?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Сделка<small>этап и вероятность</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
-    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1715007803267-f53e225651ff?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Оплата<small>пришло и ожидается</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
+    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1762784574847-16c5100cd1ff?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Контакт<small>записали за полминуты</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
+    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1511376979163-f804dff7ad7b?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Договорённость<small>следующий шаг в плане</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
+    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1612299273045-362a39972259?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Сделка<small>этап и вероятность</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
+    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1682669328101-3a0f8a12d06d?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Оплата<small>пришло и ожидается</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
   </div>
 </section>
 
@@ -228,7 +228,7 @@ footer .fl a:hover{color:#fff}
     <p>Бесплатно до запуска. Поможем перенести клиентов из таблицы.</p>
     <a class="pill light" href="#subscribe">Оставить заявку <span class="ar"><svg><use href="#arr"/></svg></span></a>
   </div>
-  <div class="img"><img src="https://images.unsplash.com/photo-1567428051128-5f09a0200655?w=1200&q=80&auto=format&fit=crop" alt="Белые лилии на тёмном фоне"><svg class="orbit" viewBox="0 0 400 220" fill="none"><ellipse cx="200" cy="110" rx="190" ry="70" transform="rotate(-10 200 110)" stroke="#d8f24a" stroke-width="1"/><circle class="odot" cx="16" cy="140" r="4" fill="#d8f24a"/></svg></div>
+  <div class="img"><img src="https://images.unsplash.com/photo-1603195827187-459ab02554a0?w=1200&q=80&auto=format&fit=crop" alt="Команда небольшого агентства за работой"><svg class="orbit" viewBox="0 0 400 220" fill="none"><ellipse cx="200" cy="110" rx="190" ry="70" transform="rotate(-10 200 110)" stroke="#d8f24a" stroke-width="1"/><circle class="odot" cx="16" cy="140" r="4" fill="#d8f24a"/></svg></div>
 </section>
 
 <section class="screens" id="screens">
