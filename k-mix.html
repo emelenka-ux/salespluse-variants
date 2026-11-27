@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalesPluse — продажи без хаоса</title>
+<script>/* после обновления страница всегда начинается сверху */if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0e7;--ink:#1d0f0c;--text:#342c25;--muted:#8a7d6c;--line:#ded3bf;--lime:#dfb593;--wine:#642e43;--cream:#fffdf7;--forest:#290d0a;--forest-2:#3a1512;--black:#1a0908}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block}
+.wrap{max-width:1360px;margin:0 auto;padding:0 4vw}
+.tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+/* кнопка: прямоугольная, со стрелкой в салатовом квадрате */
+.btn{display:inline-flex;align-items:stretch;background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:10px;overflow:hidden;transition:transform .3s}
+.btn span{padding:16px 20px}
+.btn i{width:52px;background:var(--lime);display:grid;place-items:center;color:var(--ink);font-style:normal;overflow:hidden}
+.btn i svg{width:18px;height:18px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover i svg{transform:translateX(34px)}
+.btn i::before{content:"";position:absolute}
+.btn.inv{background:#fff;color:var(--ink)}
+
+/* ===== HERO ===== */
+.hero{position:relative}
+.hpin{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;--t:14%;--r:37%;--b:12%;--l:37%}
+.top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:26px 4vw;font-size:14px;font-weight:600;color:var(--ink)}
+.top .logo{font-size:19px;font-weight:800;letter-spacing:-.04em}
+.top nav{display:flex;gap:30px}
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.top .enter{border:1.5px solid var(--ink);border-radius:8px;padding:9px 16px}
+.top .enter:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+.hlime{position:absolute;z-index:1;left:59%;top:32%;width:15vw;height:46%;background:var(--wine)}
+.hl{position:absolute;left:4vw;right:4vw;top:50%;transform:translateY(-52%);font-weight:700;font-size:15.2vw;line-height:.84;letter-spacing:-.065em;color:var(--ink);z-index:2;pointer-events:none}
+.hl span{display:block;white-space:nowrap}
+.hl .l2{text-align:right}
+.himg{position:absolute;inset:0;z-index:3;clip-path:inset(var(--t) var(--r) var(--b) var(--l));background:#1a1a1a}
+.himg img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.08)}
+.hl.white{color:#fff;z-index:4;clip-path:inset(var(--t) var(--r) var(--b) var(--l));top:0;bottom:0;left:0;right:0;transform:none}
+.hl.white .inner{position:absolute;left:4vw;right:4vw;top:50%;transform:translateY(-52%)}
+.hmeta{position:absolute;z-index:5;left:4vw;bottom:5vh;max-width:300px;font-size:15px;line-height:1.5;color:var(--text)}
+.hmeta b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;color:var(--ink)}
+.hcta{position:absolute;z-index:5;right:4vw;bottom:5vh;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.hcta small{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.hend{position:absolute;z-index:6;left:4vw;bottom:6vh;color:#fff;font-size:clamp(18px,1.6vw,24px);font-weight:500;max-width:520px;line-height:1.35;opacity:0}
+
+/* ===== STATEMENT ===== */
+.state{padding:18vh 0 16vh}
+.state .tag{color:var(--muted);margin-bottom:5vh}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.st p{padding:22px 24px 0 0;font-size:clamp(20px,2vw,30px);line-height:1.2;letter-spacing:-.03em;font-weight:600;color:var(--ink)}
+.st p+p{padding-left:24px;border-left:1px solid var(--line)}
+.st p b{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:5vh}
+.st-end{margin-top:9vh;font-size:clamp(34px,5.4vw,88px);line-height:1.02;letter-spacing:-.05em;font-weight:700;color:var(--ink);max-width:1100px}
+.st-end .mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 88%/var(--mk,0%) .38em}
+
+/* ===== ИНСТРУМЕНТЫ: плашки + ноутбук и телефон ===== */
+.prod{background:#ebe4d6;color:var(--ink);position:relative;overflow:hidden;border-top:1px solid var(--line);padding:13vh 0 12vh}
+.phead{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4vw}
+.ptitles{position:relative;height:11.4vw;overflow:hidden}
+.pt{position:absolute;left:0;bottom:0;font-size:12.6vw;line-height:.86;letter-spacing:-.065em;font-weight:700;color:var(--ink);white-space:nowrap;padding-bottom:.04em}
+.pside{width:min(340px,30vw);padding-bottom:1.2vw}
+.pside .tag{color:var(--muted)}
+.pcaps{position:relative;height:74px;margin-top:14px}
+.pcap{position:absolute;inset:0;font-size:17px;line-height:1.45;color:var(--text);font-weight:500}
+.pcap+.pcap{opacity:0}
+.ppills{display:flex;flex-wrap:wrap;gap:10px;margin:5vh 0 4vh}
+.ppill{display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:12px;padding:13px 18px;font-weight:700;font-size:16px;color:var(--ink);box-shadow:0 0 0 1px var(--line);transition:background .25s,color .25s,transform .25s}
+.ppill:hover{transform:translateY(-2px)}
+.ppill .ic{width:26px;height:26px;border-radius:7px;background:var(--wine);color:#fff;display:grid;place-items:center;transition:background .25s,color .25s}
+.ppill .ic svg{width:15px;height:15px}
+.ppill[aria-selected=true]{background:var(--wine);color:#fff;box-shadow:none}
+.ppill[aria-selected=true] .ic{background:var(--lime);color:var(--ink)}
+.ppill i.pr{position:absolute;left:0;bottom:0;height:3px;background:var(--lime);width:0}
+.ppill{position:relative;overflow:hidden}
+.devices{position:relative;padding-right:9vw;max-width:1180px;margin:0 auto}
+.laptop{position:relative;background:#16110f;border-radius:20px 20px 0 0;padding:13px 13px 0;box-shadow:0 50px 90px -45px rgba(40,20,10,.6)}
+.laptop::before{content:"";position:absolute;left:50%;top:4px;width:64px;height:5px;border-radius:4px;background:#2e2522;transform:translateX(-50%)}
+.laptop .scr{position:relative;border-radius:9px 9px 0 0;overflow:hidden;aspect-ratio:16/10;background:#2b0f0c}
+.laptop .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0}
+.laptop .scr img.on{opacity:1}
+.lbase{height:15px;background:linear-gradient(#d9d2c6,#b8ae9f);border-radius:0 0 18px 18px;margin:0 -30px;position:relative}
+.lbase::after{content:"";position:absolute;left:50%;top:0;width:120px;height:6px;background:#a2978a;border-radius:0 0 8px 8px;transform:translateX(-50%)}
+.phone{position:absolute;right:0;bottom:-14px;width:min(220px,19vw);background:#16110f;border-radius:32px;padding:8px;box-shadow:0 30px 60px -24px rgba(40,20,10,.65)}
+.phone .scr{border-radius:25px;overflow:hidden;aspect-ratio:9/18.4;background:#2b0f0c}
+.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:12px;color:var(--muted);margin-top:26px}
+.pfoot a{color:var(--ink);font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:2px;font-size:14px}
+
+/* плитки с кусочками интерфейса на первом экране */
+.ht{position:absolute;z-index:5;border-radius:14px;background:#fff;box-shadow:0 22px 50px -20px rgba(40,20,10,.55),0 0 0 1px rgba(40,20,10,.06);will-change:transform}
+.ht img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+.ht b{position:absolute;right:-9px;bottom:-9px;width:30px;height:30px;border-radius:9px;background:var(--wine);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
+.ht b svg{width:15px;height:15px}
+.ht1{left:5vw;top:15vh;width:200px;height:120px}
+.ht2{left:21vw;bottom:19vh;width:300px;height:38px}
+.ht3{right:6vw;top:14vh;width:180px;height:90px}
+.ht4{right:19vw;bottom:8vh;width:170px;height:176px}
+
+/* карточки возможностей с иконками */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.fc{background:var(--cream);border-radius:18px;padding:26px;min-height:200px;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line);transition:transform .3s,background .3s,color .3s}
+.fc .ic{width:52px;height:52px;border-radius:14px;background:var(--wine);color:#fff;display:grid;place-items:center;margin-bottom:auto;transition:background .3s,color .3s}
+.fc .ic svg{width:26px;height:26px}
+.fc h3{font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin-top:26px;transition:color .3s}
+.fc p{font-size:15px;line-height:1.45;margin-top:6px;color:#6a5f52;transition:color .3s}
+.fc:hover{transform:translateY(-4px);background:var(--wine)}
+.fc:hover h3{color:#fff}.fc:hover p{color:#e9d5cd}.fc:hover .ic{background:var(--lime);color:var(--ink)}
+
+/* ===== ОДИН ДЕНЬ ===== */
+.day{padding:16vh 0 14vh}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:7vh}
+.dhead h2,.whead h2,.fq h2{font-size:clamp(36px,5.4vw,92px);line-height:.92;letter-spacing:-.06em;font-weight:700;color:var(--ink)}
+.dhead p{max-width:320px;color:#5f5a52;line-height:1.55}
+.rows{position:relative;background:var(--cream);border-radius:26px;padding:8px 3vw;box-shadow:0 0 0 1px var(--line)}
+.hlbar{position:absolute;left:10px;right:10px;top:0;height:10px;background:var(--lime);z-index:0;border-radius:6px;opacity:0}
+.drow{position:relative;z-index:1;display:grid;grid-template-columns:minmax(120px,16vw) 1.2fr 1fr;gap:3vw;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.drow:first-of-type{border-top:0}
+.drow time{font-size:clamp(28px,3.6vw,60px);font-weight:700;letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.drow h3{font-size:clamp(19px,1.9vw,30px);font-weight:600;letter-spacing:-.035em;color:var(--ink);line-height:1.15}
+.drow p{color:#6a655d;line-height:1.5;font-size:16px}
+.dnote{margin-top:22px;font-size:12px;color:var(--muted)}
+
+/* ===== ДЛЯ КОГО ===== */
+.who{background:var(--forest);color:#fff;padding:15vh 0 13vh;position:relative}
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:6vh}
+.whead h2{color:#fff}
+.whead .tag{color:var(--lime)}
+.wrow{display:flex;justify-content:space-between;align-items:baseline;gap:30px;padding:2.2vh 0;border-top:1px solid rgba(255,255,255,.16);cursor:default;transition:padding .5s cubic-bezier(.2,.8,.2,1),color .3s}
+.wrow:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.wrow b{font-size:clamp(34px,6.4vw,112px);font-weight:700;letter-spacing:-.06em;line-height:.98;color:#fff;transition:color .3s}
+.wrow span{font-size:15px;color:#c9b3a2;max-width:300px;text-align:right;line-height:1.45}
+.wrow:hover{padding-left:3vw}
+.wrow:hover b{color:var(--lime)}
+.wimg{position:fixed;left:0;top:0;width:280px;height:360px;border-radius:12px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.wimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);opacity:0;transition:opacity .35s}
+.wimg img.on{opacity:1}
+
+/* ===== ЦЕНА ===== */
+.price{background:var(--wine);color:var(--cream);padding:14vh 0}
+.pgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:6vw;align-items:end}
+.price h2{font-size:clamp(36px,5.4vw,92px);line-height:.92;letter-spacing:-.06em;font-weight:700;margin:16px 0 5vh;color:var(--cream)}
+.ctl label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.per{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--cream);border-radius:10px;overflow:hidden;margin-bottom:34px}
+.per button{padding:15px 4px;font-size:14px;font-weight:700;border-right:1.5px solid var(--cream);transition:background .25s,color .25s}
+.per button:last-child{border:0}
+.per button[aria-pressed=true]{background:var(--cream);color:var(--wine)}
+.price input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--cream);outline-offset:8px}
+.price input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;background:var(--lime);border-radius:6px;cursor:grab}
+.price input[type=range]::-moz-range-thumb{width:26px;height:26px;background:var(--lime);border-radius:6px;border:0;cursor:grab}
+.total{text-align:right}
+.total .sum{font-size:clamp(64px,13vw,230px);font-weight:800;letter-spacing:-.075em;line-height:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total .sum small{font-size:.22em;letter-spacing:-.02em;font-weight:700;margin-left:.2em}
+.total p{margin-top:26px;font-size:16px;font-weight:600;line-height:1.5}
+.total p span{display:block;font-weight:500;opacity:.7}
+.total .btn{margin-top:26px}
+.total .btn{background:var(--cream);color:var(--ink)}.total .btn i{background:var(--lime)}
+
+/* ===== ВОПРОСЫ ===== */
+.fq{padding:16vh 0 14vh}
+.fgrid{display:grid;grid-template-columns:.8fr 1.4fr;gap:6vw;align-items:start}
+.fq .sticky{position:sticky;top:12vh}
+.fq .sticky p{margin-top:22px;color:#5f5a52;line-height:1.55;max-width:300px}
+.fq details{background:var(--cream);border-radius:18px;padding:0 26px;margin-bottom:10px;box-shadow:0 0 0 1px var(--line);transition:background .25s}
+.fq details[open]{background:#efe6d6}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;font-size:clamp(19px,1.9vw,28px);font-weight:600;letter-spacing:-.035em;color:var(--ink)}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary i{flex:none;width:34px;height:34px;border-radius:8px;background:var(--ink);position:relative;transition:background .3s}
+.fq summary i::before,.fq summary i::after{content:"";position:absolute;left:10px;right:10px;top:16px;height:2px;background:#fff;transition:transform .35s,background .3s}
+.fq summary i::after{transform:rotate(90deg)}
+.fq details[open] summary i{background:var(--wine)}
+.fq details[open] summary i::before,.fq details[open] summary i::after{background:#fff}
+.fq details[open] summary i::after{transform:rotate(0)}
+.fq details p{padding:0 60px 28px 0;line-height:1.65;color:#5f5a52;font-size:17px;max-width:680px}
+
+/* ===== MOSAIC ===== */
+.mos{padding:16vh 0 14vh}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:6vh;flex-wrap:wrap}
+.mhead h2{font-size:clamp(36px,5.4vw,92px);line-height:.92;letter-spacing:-.06em;font-weight:700;color:var(--ink)}
+.mhead p{max-width:340px;color:#5f5a52;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,17vw);gap:14px}
+.tile{position:relative;overflow:hidden;border-radius:18px;background:#e7e2d9}
+.tile img{width:100%;height:118%;object-fit:cover}
+.tile.ph img{filter:grayscale(1) contrast(1.08)}
+.t1{grid-column:1/5;grid-row:1/3}
+.t2{grid-column:5/9;background:var(--wine);color:var(--cream);padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.t3{grid-column:9/13;background:var(--black);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.t4{grid-column:5/10}
+.t5{grid-column:10/13}
+.t6{grid-column:1/4;background:#fff;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.t7{grid-column:4/9}
+.t8{grid-column:9/13;background:var(--forest);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.tile .big{font-size:clamp(44px,5.6vw,96px);font-weight:800;letter-spacing:-.07em;line-height:.85;color:inherit}
+.tile .big small{font-size:.28em;letter-spacing:-.02em;font-weight:600;margin-left:6px}
+.tile p{font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.2}
+.t2 .big{color:var(--cream)}.t6 .big{color:var(--wine)}
+.t8 .big{color:var(--lime)}
+.tile .cap{position:absolute;left:18px;bottom:16px;right:18px;color:#fff;font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.15;z-index:1}
+.t1::after,.t5::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7))}
+.tile.shot{background:#2b0f0c}
+.tile.shot img{height:100%;object-position:0 0}
+
+/* ===== CTA с окном за курсором ===== */
+.cta{position:relative;background:var(--black);color:#fff;overflow:hidden;--x:50%;--y:42%;--w:190px;--h:140px}
+.cta .layer{padding:18vh 4vw 0;position:relative}
+.cta h2{font-size:clamp(46px,10.4vw,190px);line-height:.86;letter-spacing:-.065em;font-weight:800}
+.cta .dim h2{color:#2e1512}
+.cta .lit{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:inset(calc(var(--y) - var(--h)) calc(100% - var(--x) - var(--w)) calc(100% - var(--y) - var(--h)) calc(var(--x) - var(--w)) round 14px)}
+.cta .lit .bgi{position:absolute;inset:0}
+.cta .lit .bgi img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.cta .lit h2{color:var(--lime);position:relative}
+.cta .lit .layer{height:100%}
+.cform{position:relative;z-index:3;padding:9vh 4vw 12vh;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.cform p{max-width:380px;color:#c9b3a2;line-height:1.55;font-size:16px}
+.cform form{display:flex;gap:0;border:1.5px solid #4a2a25;border-radius:12px;overflow:hidden;min-width:min(460px,100%)}
+.cform input{flex:1;background:transparent;border:0;color:#fff;font:inherit;font-size:16px;padding:18px 20px;min-width:0}
+.cform input:focus{outline:none;background:#26100e}
+.cform button{background:var(--lime);color:var(--ink);font-weight:700;padding:0 26px}
+.cform button:hover{background:#ecc9ab}
+.ok{position:relative;z-index:3;padding:0 4vw 3vh;font-size:13px;color:var(--lime);min-height:20px;text-align:right}
+
+footer{background:var(--black);color:#9c8576;font-size:13px;overflow:hidden;border-top:1px solid #2e1512}
+.frow{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:26px 4vw}
+.frow nav{display:flex;gap:26px}.frow a:hover{color:#fff}
+.giant{font-size:23vw;font-weight:800;letter-spacing:-.075em;line-height:.74;color:#2a1210;white-space:nowrap;padding-left:2vw;transform:translateY(18%)}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .hpin{--t:22%;--r:20%;--b:27%;--l:20%}
+  .st{grid-template-columns:1fr 1fr}.st p{padding:16px 12px 22px 0}.st p+p{padding-left:12px}.st p:nth-child(3){padding-left:0;border-left:0}.st p:nth-child(n+3){border-top:1px solid var(--line)}.st p b{margin-bottom:18px}
+  .hl{font-size:21vw}.hlime{left:64%;top:36%;width:26vw;height:34%}
+  .hmeta{max-width:60%;font-size:13px;bottom:13vh}.hcta{bottom:3vh;left:4vw;right:4vw;align-items:stretch}.hcta small{display:none}.hcta .btn{justify-content:space-between}
+  .phead{grid-template-columns:1fr;gap:10px}.ptitles{height:15.4vw}.pt{font-size:17vw}.pside{width:100%}.pcaps{height:52px;margin-top:8px}.pcap{font-size:15px}
+  .devices{padding-right:0}.phone{width:112px;right:6px;bottom:-8px;border-radius:20px;padding:5px}.phone .scr{border-radius:16px}.lbase{margin:0 -8px}.pfoot span{display:none}.ppill{font-size:14px;padding:10px 12px}
+  .ht2,.ht4{display:none}.ht1{left:4vw;top:12vh;width:120px;height:72px}.ht3{right:4vw;top:auto;bottom:25vh;width:110px;height:55px}
+  .feats{grid-template-columns:1fr 1fr}.fc{padding:18px;min-height:170px}.fc h3{font-size:18px}.rows{padding:6px 16px}
+  .drow{grid-template-columns:86px 1fr;gap:6px 14px;padding:18px 0}.drow p{grid-column:2;font-size:14px}
+  .wrow{flex-direction:column;gap:6px;align-items:flex-start}.wrow span{text-align:left;font-size:14px}.wimg{display:none}
+  .pgrid,.fgrid{grid-template-columns:1fr;gap:6vh}.total{text-align:left}.fq .sticky{position:static}.fq details p{padding-right:0;font-size:15px}.per button{font-size:12px}
+  .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(44vw,auto)}
+  .t2,.t3,.t6,.t8{padding:18px;gap:14px}.tile p,.tile .cap{font-size:15px}.tile .k{font-size:10px}.tile .big{font-size:46px}.tile .big small{display:block;margin:8px 0 0;font-size:14px}.tile.shot{aspect-ratio:16/10}
+  .t1{grid-column:1/3;grid-row:auto}.t2,.t3,.t5,.t6,.t8{grid-column:auto}.t4,.t7{grid-column:1/3}
+  .cform form{width:100%}
+}
+
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hpin" id="hpin">
+    <header class="top">
+      <a class="logo" href="#">SalesPluse</a>
+      <nav><a href="#story">Экраны</a><a href="#day">Один день</a><a href="#who">Кому</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
+      <a class="enter" href="https://app.salespluse.ru">Войти</a>
+    </header>
+    <div class="hlime"></div>
+    <h1 class="hl"><span class="l1">Продажи</span><span class="l2">без хаоса</span></h1>
+    <div class="himg"><img id="himg" src="https://images.unsplash.com/photo-1601887389937-0b02c26b602c?w=2000&q=80&auto=format&fit=crop" alt="Мраморная статуя"></div>
+    <div class="hl white" aria-hidden="true"><div class="inner"><span class="l1">Продажи</span><span class="l2">без хаоса</span></div></div>
+    <div class="hmeta"><b>CRM · пилот открыт</b>Для тех, кто продаёт свои услуги сам или небольшой командой</div>
+    <div class="hcta"><small>бесплатно до запуска · без карты</small><a class="btn" href="#start"><span>Попробовать</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></i></a></div>
+    <div class="ht ht1" aria-hidden="true"><img src="shots/c-forecast.jpg" alt=""><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 17l5-5 4 4 8-8"/></svg></b></div>
+    <div class="ht ht2" aria-hidden="true"><img src="shots/c-task.jpg" alt="" style="object-position:0 50%"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7"/></svg></b></div>
+    <div class="ht ht3" aria-hidden="true"><img src="shots/c-percent.jpg" alt=""><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></b></div>
+    <div class="ht ht4" aria-hidden="true"><img src="shots/c-deal.jpg" alt="" style="object-position:0 0"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/></svg></b></div>
+    <div class="hend">Клиенты, договорённости и оплаты в одном месте. Вы всегда знаете, что делать дальше</div>
+  </div>
+</section>
+
+<section class="state">
+  <div class="wrap">
+    <div class="tag">Знакомо?</div>
+    <div class="st" id="st">
+      <p><b>01</b>Клиент написал</p>
+      <p><b>02</b>Вы договорились</p>
+      <p><b>03</b>Отправили предложение</p>
+      <p><b>04</b>Ждёте оплату</p>
+    </div>
+    <p class="st-end" id="stend"><span class="mark">SalesPluse помнит каждый шаг за вас</span></p>
+  </div>
+</section>
+
+<section class="prod" id="story">
+  <div class="wrap">
+    <div class="phead">
+      <div class="ptitles"><h2 class="pt">Сегодня</h2><h2 class="pt" aria-hidden="true">Клиенты</h2><h2 class="pt" aria-hidden="true">Сделки</h2><h2 class="pt" aria-hidden="true">Деньги</h2></div>
+      <div class="pside">
+        <div class="tag">Внутри приложения</div>
+        <div class="pcaps"><p class="pcap">План на день: кому написать, что не забыть и сколько уже сделано</p><p class="pcap">Все клиенты в одном списке, с контактами, сделками и договорённостями</p><p class="pcap">Воронка по этапам: от первого интереса до оплаты</p><p class="pcap">Прогноз, поступления и платежи, которых вы ещё ждёте</p></div>
+      </div>
+    </div>
+    <div class="ppills" role="tablist">
+      <button class="ppill" role="tab" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Сегодня<i class="pr"></i></button>
+      <button class="ppill" role="tab" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>Клиенты<i class="pr"></i></button>
+      <button class="ppill" role="tab" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="3" height="6" rx="1"/></svg></span>Сделки<i class="pr"></i></button>
+      <button class="ppill" role="tab" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 17l5-5 4 4 8-8"/></svg></span>Деньги<i class="pr"></i></button>
+    </div>
+    <div class="devices" id="devices">
+      <div class="laptop"><div class="scr" id="scr">
+        <img class="on" src="shots/today-hd.jpg" alt="Экран «Сегодня» в SalesPluse">
+        <img src="shots/clients-hd.jpg" alt="Экран «Клиенты» в SalesPluse" loading="lazy">
+        <img src="shots/deals-hd.jpg" alt="Экран «Сделки» в SalesPluse" loading="lazy">
+        <img src="shots/money-hd.jpg" alt="Экран «Деньги» в SalesPluse" loading="lazy">
+      </div></div>
+      <div class="lbase"></div>
+      <div class="phone"><div class="scr"><img id="mshot" src="shots/m-today.jpg" alt="SalesPluse на телефоне"></div></div>
+    </div>
+    <div class="pfoot"><span>Настоящие экраны из демоверсии, данные вымышлены</span><a href="https://app.salespluse.ru">Открыть демо</a></div>
+  </div>
+</section>
+
+<section class="mos" id="facts">
+  <div class="wrap">
+    <div class="mhead"><h2>Всё для продаж<br>в одном месте</h2><p>Без громких обещаний. Только то, что уже работает в приложении</p></div>
+    <div class="grid">
+      <div class="tile ph t1" data-d="up"><img src="https://images.unsplash.com/photo-1672478384289-af60579cadd6?w=1000&q=80&auto=format&fit=crop" alt="Статуя" loading="lazy"><div class="cap">Для тех, кто продаёт сам: дизайнеров, консультантов, небольших студий</div></div>
+      <div class="tile t2" data-d="left"><span class="k">Один тариф</span><div class="big"><span data-n="540">540</span><small>₽ / мес</small></div><span class="k">при оплате за год · пилот бесплатный</span></div>
+      <div class="tile t3" data-d="down"><span class="k">Вход</span><p>Без пароля. Код приходит на почту, забывать нечего</p></div>
+      <div class="tile shot t4" data-d="up"><img src="shots/money-hd.jpg" alt="Экран «Деньги»" loading="lazy"></div>
+      <div class="tile t5" data-d="right"><img src="https://images.unsplash.com/photo-1567428051128-5f09a0200655?w=800&q=80&auto=format&fit=crop" alt="Лилии" loading="lazy"><div class="cap">Работает в браузере на телефоне и компьютере</div></div>
+      <div class="tile t6" data-d="right"><span class="k">История</span><div class="big"><span data-n="20">20</span></div><p>версий данных хранится, чтобы всё можно было вернуть</p></div>
+      <div class="tile shot t7" data-d="up"><img src="shots/deals-hd.jpg" alt="Экран «Сделки»" loading="lazy"></div>
+      <div class="tile t8" data-d="left"><span class="k">Ваши данные</span><div class="big">CSV</div><p>Загрузите клиентов из таблицы и заберите всё обратно в любой момент</p></div>
+    </div>
+    <div class="feats">
+      <div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="3" height="6" rx="1"/></svg></span><h3>Воронка сделок</h3><p>Этапы от интереса до оплаты</p></div>
+      <div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 14l2.5 2.5L16 12"/></svg></span><h3>План на день</h3><p>Что сделать сегодня и что просрочено</p></div>
+      <div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span><h3>Отчёты</h3><p>Сделки и деньги за любой период</p></div>
+      <div class="fc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6M22 21c0-3-1.5-5-4-5.6"/></svg></span><h3>Команда и роли</h3><p>Руководитель видит всё, менеджер свои сделки</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="day" id="day">
+  <div class="wrap">
+    <div class="dhead"><div><div class="tag" style="color:var(--muted);margin-bottom:18px">Один день</div><h2>Пятница<br>с SalesPluse</h2></div><p>Так выглядит обычный рабочий день, когда ничего не нужно держать в голове</p></div>
+    <div class="rows" id="rows">
+      <div class="hlbar" id="hlbar"></div>
+      <div class="drow"><time>09:30</time><h3>Открыли «Сегодня»</h3><p>Четыре задачи на день. Одна просрочена и стоит первой</p></div>
+      <div class="drow"><time>10:00</time><h3>Созвон с Nord Logistics</h3><p>Записали итог разговора и следующий шаг на вторник</p></div>
+      <div class="drow"><time>11:20</time><h3>Отправили предложение</h3><p>Сделка сама перешла на этап «Предложение»</p></div>
+      <div class="drow"><time>14:00</time><h3>Пришла оплата от Forma Digital</h3><p>Отметили поступление, прогноз на месяц пересчитался</p></div>
+      <div class="drow"><time>16:30</time><h3>Напомнили о платеже</h3><p>Просрочка была на виду, а не где-то в переписке</p></div>
+      <div class="drow"><time>18:00</time><h3>Закрыли день</h3><p>Четыре из четырёх. Завтрашний план уже собран</p></div>
+    </div>
+    <p class="dnote">Пример рабочего дня. Имена и суммы вымышлены</p>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <div class="wrap">
+    <div class="whead"><h2>Кому<br>подойдёт</h2><div class="tag">Тем, кто продаёт через разговор</div></div>
+    <div id="wrows">
+      <div class="wrow" data-i="0"><b>Дизайнерам</b><span>Заявки из соцсетей, этапы проекта, предоплата и остаток</span></div>
+      <div class="wrow" data-i="1"><b>Маркетологам</b><span>Ежемесячные платежи за ведение и напоминания о продлении</span></div>
+      <div class="wrow" data-i="2"><b>Консультантам</b><span>От первой встречи до пакета услуг, с историей каждого разговора</span></div>
+      <div class="wrow" data-i="3"><b>Фотографам</b><span>Даты съёмок в плане дня, бронь и доплата</span></div>
+      <div class="wrow" data-i="4"><b>Студиям</b><span>Сделки по менеджерам, общая воронка и роли для команды</span></div>
+      <div class="wrow" data-i="5"><b>Разработчикам</b><span>Оценка, оплата по этапам и поддержка после сдачи</span></div>
+    </div>
+  </div>
+  <div class="wimg" id="wimg" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1609856699475-6fc22afa6d31?w=600&q=75&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1486102515046-44130769cb25?w=600&q=75&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1672478384289-af60579cadd6?w=600&q=75&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1670813885725-e3c5391dcd31?w=600&q=75&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1593283590172-adfce2adf213?w=600&q=75&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1567428051128-5f09a0200655?w=600&q=75&auto=format&fit=crop" alt="">
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap pgrid">
+    <div class="ctl">
+      <div class="tag">Цена</div>
+      <h2>Один тариф<br>Считайте сами</h2>
+      <label>Срок</label>
+      <div class="per" role="group" aria-label="Срок подписки"><button aria-pressed="false" data-i="0">1 мес</button><button aria-pressed="false" data-i="1">3 мес</button><button aria-pressed="false" data-i="2">6 мес</button><button aria-pressed="true" data-i="3">12 мес</button></div>
+      <label for="seats"><span>Пользователей</span><span id="seatsv">1</span></label>
+      <input type="range" id="seats" min="1" max="15" value="1" step="1">
+    </div>
+    <div class="total">
+      <div class="sum"><span id="sum">6 480</span><small>₽</small></div>
+      <p><span id="sumline">540 ₽ в месяц за пользователя · 12 месяцев</span>Сейчас идёт пилот, и он бесплатный. Карту не спрашиваем</p>
+      <a class="btn" href="#start"><span>Попасть в пилот</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="fq" id="faq">
+  <div class="wrap fgrid">
+    <div class="sticky"><h2>Вопросы</h2><p>Если не нашли ответ, оставьте почту внизу страницы, и мы напишем</p></div>
+    <div>
+      <details open><summary>Чем это лучше таблицы?<i></i></summary><p>В таблице клиенты, задачи и оплаты живут на разных листах, и связывать их приходится вручную. Здесь всё связано: открыли клиента и видите его сделки, договорённости и долги</p></details>
+      <details><summary>Подойдёт, если я работаю один?<i></i></summary><p>Да. В личном режиме командные разделы скрыты. Начать можно с одного клиента и одной задачи</p></details>
+      <details><summary>Нужно вносить всё вручную?<i></i></summary><p>Клиентов можно загрузить из таблицы CSV. Задачи и договорённости вносятся вручную, сообщения из мессенджеров сами не подтягиваются</p></details>
+      <details><summary>Есть приложение для телефона?<i></i></summary><p>SalesPluse открывается в браузере на телефоне и компьютере. Отдельного приложения в магазинах пока нет</p></details>
+      <details><summary>Можно ли забрать свои данные?<i></i></summary><p>Да, в любой момент: выгрузка в таблицу и полная резервная копия одним файлом</p></details>
+      <details><summary>Что будет после заявки?<i></i></summary><p>Мы посмотрим заявку и напишем вам, чтобы договориться о доступе. Заявка ни к чему не обязывает</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="start">
+  <div class="dim"><div class="layer"><h2>Начните<br>с одного<br>клиента</h2></div></div>
+  <div class="lit" aria-hidden="true"><div class="bgi"><img src="https://images.unsplash.com/photo-1567428051128-5f09a0200655?w=1800&q=80&auto=format&fit=crop" alt=""></div><div class="layer"><h2>Начните<br>с одного<br>клиента</h2></div></div>
+  <div class="cform">
+    <p>Оставьте почту. Мы откроем доступ к пилоту и поможем перенести клиентов из таблицы</p>
+    <form id="form" novalidate><input type="email" id="e" placeholder="Ваш email" autocomplete="email" aria-label="Email"><button type="submit">Отправить</button></form>
+  </div>
+  <div class="ok" id="ok" role="status"></div>
+</section>
+
+<footer>
+  <div class="frow"><span>© 2026 SalesPluse</span><nav><a href="https://app.salespluse.ru">Войти</a><a href="#">Обработка данных</a><a href="#">Условия пилота</a></nav></div>
+  <div class="giant" id="giant" aria-hidden="true">SalesPluse SalesPluse</div>
+</footer>
+
+<script>
+document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent=document.getElementById('e').value.includes('@')?'Это макет: заявка не отправлена':'Укажите email'};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pts=$$('.pt'),pcaps=$$('.pcap'),ppills=$$('.ppill'),lshots=$$('#scr img'),mshot=$('#mshot');
+const mobileShots=['shots/m-today.jpg','shots/m-today.jpg','shots/m-deals.jpg','shots/m-deals.jpg'];
+// калькулятор цены (работает и без анимаций)
+const totals=[690,1890,3540,6480],months=[1,3,6,12],mword=['1 месяц','3 месяца','6 месяцев','12 месяцев'],nf=n=>Math.round(n).toLocaleString('ru-RU');
+let pidx=3,shown=6480;
+function price(){const seats=+$('#seats').value,t=totals[pidx]*seats;$('#seatsv').textContent=seats;
+  $('#sumline').textContent=nf(totals[pidx]/months[pidx])+' ₽ в месяц за пользователя · '+mword[pidx]+(seats>1?' · '+seats+' польз.':'');
+  if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const o={v:shown};gsap.to(o,{v:t,duration:.6,ease:'power3.out',onUpdate:()=>$('#sum').textContent=nf(o.v)})}else $('#sum').textContent=nf(t);shown=t}
+$$('.per button').forEach(b=>b.onclick=()=>{$$('.per button').forEach(x=>x.setAttribute('aria-pressed',x===b));pidx=+b.dataset.i;price()});
+$('#seats').oninput=price;
+if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches){ // запасной вариант без анимаций
+  pts.forEach((e,i)=>e.style.display=i?'none':'');
+  ppills.forEach((b,i)=>b.onclick=()=>{ppills.forEach((x,k)=>x.setAttribute('aria-selected',k===i));pts.forEach((e,k)=>e.style.display=k===i?'':'none');pcaps.forEach((e,k)=>e.style.opacity=k===i?1:0);lshots.forEach((e,k)=>e.classList.toggle('on',k===i));mshot.src=mobileShots[i]});return}
+gsap.registerPlugin(ScrollTrigger,SplitText);
+ScrollTrigger.clearScrollMemory('manual');window.scrollTo(0,0);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+const mm=gsap.matchMedia();
+mm.add({desktop:'(min-width:901px)',all:'(min-width:0px)'},ctx=>{
+  const {desktop}=ctx.conditions,pin=$('#hpin');
+  const open=desktop?{t:'14%',r:'37%',b:'12%',l:'37%'}:{t:'22%',r:'20%',b:'27%',l:'20%'};
+
+  // ===== первый экран: сборка =====
+  const intro=gsap.timeline({defaults:{ease:'expo.out'}});
+  intro.fromTo(pin,{'--t':'50%','--b':'50%','--r':open.r,'--l':open.l},{'--t':open.t,'--b':open.b,duration:1.5,ease:'expo.inOut'})
+    .from('#himg',{scale:1.5,duration:2.2},0)
+    .from('.hl .l1',{xPercent:-12,opacity:0,duration:1.4},.25)
+    .from('.hl .l2',{xPercent:12,opacity:0,duration:1.4},.35)
+    .from('.hlime',{scaleY:0,transformOrigin:'bottom',duration:1.1},.7)
+    .from('.top > *, .hmeta, .hcta',{y:18,opacity:0,stagger:.07,duration:.9},.9)
+    .from('.ht',{scale:0,opacity:0,rotation:()=>gsap.utils.random(-16,16),stagger:.1,duration:.9,ease:'back.out(1.7)'},1.1);
+  $$('.ht').forEach((t,i)=>gsap.to(t,{y:i%2?12:-12,duration:2.8+i*.35,ease:'sine.inOut',repeat:-1,yoyo:true,delay:2.2}));
+
+  // ===== первый экран: фото раскрывается на весь экран, слова разъезжаются =====
+  const tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=130%',pin:pin,scrub:.6,onEnter:()=>intro.progress(1),onUpdate:()=>{if(intro.progress()<1)intro.progress(1)}}});
+  tl.fromTo(pin,{'--t':open.t,'--r':open.r,'--b':open.b,'--l':open.l},{'--t':'0%','--r':'0%','--b':'0%','--l':'0%',ease:'power2.inOut',duration:1,immediateRender:false},0)
+    .fromTo('#himg',{scale:1},{scale:1.12,ease:'none',duration:1,immediateRender:false},0)
+    .fromTo('.hl .l1',{xPercent:0,opacity:1},{xPercent:desktop?4:2,opacity:1,ease:'none',duration:1,immediateRender:false},0)
+    .fromTo('.hl .l2',{xPercent:0,opacity:1},{xPercent:desktop?-4:-2,opacity:1,ease:'none',duration:1,immediateRender:false},0)
+    .fromTo('.hlime',{xPercent:0,scaleY:1},{xPercent:260,scaleY:1,ease:'power1.in',duration:.6,immediateRender:false},0)
+    .fromTo('.hmeta, .hcta',{opacity:1,y:0},{opacity:0,y:-20,duration:.25,immediateRender:false},0)
+    .fromTo('.ht1',{xPercent:0,yPercent:0,opacity:1,scale:1},{xPercent:-160,yPercent:-120,opacity:0,scale:1,duration:.45,ease:'power2.in',immediateRender:false},0)
+    .fromTo('.ht2',{xPercent:0,yPercent:0,opacity:1,scale:1},{xPercent:-140,yPercent:160,opacity:0,scale:1,duration:.45,ease:'power2.in',immediateRender:false},0)
+    .fromTo('.ht3',{xPercent:0,yPercent:0,opacity:1,scale:1},{xPercent:160,yPercent:-120,opacity:0,scale:1,duration:.45,ease:'power2.in',immediateRender:false},0)
+    .fromTo('.ht4',{xPercent:0,yPercent:0,opacity:1,scale:1},{xPercent:160,yPercent:160,opacity:0,scale:1,duration:.45,ease:'power2.in',immediateRender:false},0)
+    .to('.hend',{opacity:1,duration:.3},.8);
+
+  // ===== текст со вставками: слова проявляются при прокрутке =====
+  gsap.from('#st p',{y:30,opacity:0,stagger:.14,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#st',start:'top 85%',once:true}});
+  gsap.from('#stend',{y:50,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#stend',start:'top 88%',once:true}});
+  gsap.to('#stend .mark',{'--mk':'100%',duration:1.2,ease:'expo.inOut',delay:.6,scrollTrigger:{trigger:'#stend',start:'top 80%',once:true}});
+
+  // ===== инструменты: плашки переключают экран в ноутбуке, название и подпись =====
+  gsap.set(pts.slice(1),{yPercent:110});gsap.set(lshots,{opacity:0});gsap.set(lshots[0],{opacity:1});
+  let tcur=0,tauto=null;
+  const prog=i=>{gsap.killTweensOf('.ppill .pr');gsap.set('.ppill .pr',{width:0});tauto=gsap.to(ppills[i].querySelector('.pr'),{width:'100%',duration:5.5,ease:'none',onComplete:()=>goTab((i+1)%4)})};
+  function goTab(i,user){if(i===tcur&&!user){prog(i);return}const prev=tcur;tcur=i;
+    ppills.forEach((p,k)=>p.setAttribute('aria-selected',k===i));
+    if(prev!==i){gsap.to(pts[prev],{yPercent:-110,duration:.45,ease:'power2.in'});gsap.fromTo(pts[i],{yPercent:110},{yPercent:0,duration:.7,ease:'expo.out',delay:.25});
+      gsap.to(pcaps[prev],{opacity:0,duration:.25});gsap.fromTo(pcaps[i],{opacity:0,y:10},{opacity:1,y:0,duration:.5,delay:.3});
+      gsap.to(lshots[prev],{opacity:0,duration:.5});gsap.fromTo(lshots[i],{opacity:0,scale:1.05},{opacity:1,scale:1,duration:.8,ease:'power3.out'});
+      gsap.to(mshot,{opacity:0,duration:.2,onComplete:()=>{mshot.src=mobileShots[i];gsap.to(mshot,{opacity:1,duration:.35})}})}
+    if(user){gsap.killTweensOf('.ppill .pr');gsap.set('.ppill .pr',{width:0})}else prog(i)}
+  ppills.forEach((p,i)=>p.onclick=()=>goTab(i,true));
+  ScrollTrigger.create({trigger:'#devices',start:'top 75%',once:true,onEnter:()=>prog(0)});
+  gsap.from('.ppill',{y:26,opacity:0,stagger:.07,duration:.8,ease:'back.out(1.6)',scrollTrigger:{trigger:'.ppills',start:'top 90%',once:true}});
+  gsap.from('.laptop, .lbase',{y:140,opacity:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'#devices',start:'top 88%',once:true}});
+  gsap.from('.phone',{y:180,opacity:0,rotation:8,duration:1.3,delay:.15,ease:'expo.out',scrollTrigger:{trigger:'#devices',start:'top 88%',once:true}});
+  gsap.from('.pt:first-child',{yPercent:110,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'.prod',start:'top 75%',once:true}});
+  gsap.to('.phone',{yPercent:-10,ease:'none',scrollTrigger:{trigger:'#devices',start:'top bottom',end:'bottom top',scrub:true}});
+  // карточки возможностей
+  gsap.set('.fc',{y:50,opacity:0});
+  ScrollTrigger.batch('.fc',{start:'top 92%',once:true,onEnter:b=>gsap.to(b,{y:0,opacity:1,stagger:.08,duration:.9,ease:'expo.out'})});
+
+  // ===== мозаика: плитки открываются шторками с разных сторон =====
+  const from={up:'inset(100% 0% 0% 0% round 18px)',down:'inset(0% 0% 100% 0% round 18px)',left:'inset(0% 100% 0% 0% round 18px)',right:'inset(0% 0% 0% 100% round 18px)'};
+  $$('.tile').forEach((t,i)=>{
+    gsap.fromTo(t,{clipPath:from[t.dataset.d]||from.up},{clipPath:'inset(0% 0% 0% 0% round 18px)',duration:1.3,ease:'expo.inOut',delay:(i%3)*.08,scrollTrigger:{trigger:t,start:'top 90%',once:true}});
+    const img=t.querySelector('img');if(img&&!t.classList.contains('shot'))gsap.fromTo(img,{yPercent:-13},{yPercent:0,ease:'none',scrollTrigger:{trigger:t,start:'top bottom',end:'bottom top',scrub:true}});
+    if(img&&t.classList.contains('shot'))gsap.fromTo(img,{scale:1.25,transformOrigin:'0% 0%'},{scale:1,ease:'none',scrollTrigger:{trigger:t,start:'top bottom',end:'center center',scrub:true}});
+  });
+  $$('[data-n]').forEach(el=>{const o={v:0},to=+el.dataset.n;gsap.to(o,{v:to,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v),scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+  const mh=SplitText.create('.mhead h2',{type:'lines',mask:'lines'});
+  gsap.from(mh.lines,{yPercent:105,duration:1.3,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.mhead',start:'top 85%',once:true}});
+
+  // ===== один день: строки появляются, салатовая полоса идёт по расписанию =====
+  const rows=$$('.drow'),hl=$('#hlbar'),rowsBox=$('#rows');
+  gsap.from(rows,{y:40,opacity:0,stagger:.1,duration:1,ease:'expo.out',scrollTrigger:{trigger:rowsBox,start:'top 85%',once:true}});
+  const place=i=>{const r=rows[i];gsap.to(hl,{y:r.offsetTop,height:r.offsetHeight,opacity:1,duration:.5,ease:'power3.out',overwrite:true})};
+  let dcur=-1;
+  ScrollTrigger.create({trigger:rowsBox,start:'top 62%',end:'bottom 45%',onUpdate:s=>{const i=Math.min(rows.length-1,Math.floor(s.progress*rows.length));if(i!==dcur){dcur=i;place(i)}},onLeaveBack:()=>{dcur=-1;gsap.to(hl,{opacity:0,duration:.3})}});
+  const dh=SplitText.create('.dhead h2',{type:'lines',mask:'lines'});
+  gsap.from(dh.lines,{yPercent:105,duration:1.3,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.dhead',start:'top 85%',once:true}});
+
+  // ===== кому подойдёт: строки выезжают, картинка следует за курсором =====
+  gsap.from('.wrow',{yPercent:60,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#wrows',start:'top 82%',once:true}});
+  const wh=SplitText.create('.whead h2',{type:'lines',mask:'lines'});
+  gsap.from(wh.lines,{yPercent:105,duration:1.3,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.whead',start:'top 85%',once:true}});
+  if(desktop&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const wimg=$('#wimg'),wims=[...wimg.querySelectorAll('img')],wx=gsap.quickTo(wimg,'x',{duration:.5,ease:'power3'}),wy=gsap.quickTo(wimg,'y',{duration:.5,ease:'power3'});
+    gsap.set(wimg,{xPercent:-50,yPercent:-50,x:innerWidth/2,y:innerHeight/2,scale:.6});
+    const wmove=e=>{wx(e.clientX+190);wy(e.clientY)};
+    const wbox=$('#wrows');
+    const wenter=e=>{const row=e.target.closest('.wrow');if(!row)return;wims.forEach((im,k)=>im.classList.toggle('on',k===+row.dataset.i));gsap.to(wimg,{opacity:1,scale:1,rotation:gsap.utils.random(-5,5),duration:.45,ease:'power3.out',overwrite:'auto'})};
+    const wleave=()=>gsap.to(wimg,{opacity:0,scale:.6,duration:.35,overwrite:'auto'});
+    wbox.addEventListener('pointermove',wmove);wbox.addEventListener('pointerover',wenter);wbox.addEventListener('pointerleave',wleave);
+    ctx.add(()=>()=>{wbox.removeEventListener('pointermove',wmove);wbox.removeEventListener('pointerover',wenter);wbox.removeEventListener('pointerleave',wleave)});
+  }
+
+  // ===== цена и вопросы =====
+  gsap.from('.price .ctl > *',{y:30,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.price',start:'top 75%',once:true}});
+  gsap.from('.total .sum',{yPercent:40,opacity:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'.price',start:'top 70%',once:true}});
+  gsap.from('.total p, .total .btn',{y:24,opacity:0,stagger:.1,duration:1,ease:'expo.out',delay:.2,scrollTrigger:{trigger:'.price',start:'top 70%',once:true}});
+  gsap.from('.fq details',{y:30,opacity:0,stagger:.07,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'.fq',start:'top 75%',once:true}});
+  const fh=SplitText.create('.fq h2',{type:'lines',mask:'lines'});
+  gsap.from(fh.lines,{yPercent:105,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'.fq',start:'top 80%',once:true}});
+
+  // ===== финал: окно с фото следует за курсором =====
+  const cta=$('.cta');
+  let roam=null;
+  const startRoam=()=>{const w=cta.offsetWidth,h=cta.offsetHeight*.62;roam=gsap.timeline({repeat:-1,yoyo:true,defaults:{ease:'sine.inOut',duration:3.2}})
+    .fromTo(cta,{'--x':w*.25+'px','--y':h*.35+'px'},{'--x':w*.7+'px','--y':h*.55+'px'}).to(cta,{'--x':w*.4+'px','--y':h*.85+'px'}).to(cta,{'--x':w*.78+'px','--y':h*.3+'px'})};
+  startRoam();
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const mv=e=>{if(roam){roam.kill();roam=null}const r=cta.getBoundingClientRect();gsap.to(cta,{'--x':(e.clientX-r.left)+'px','--y':(e.clientY-r.top)+'px',duration:.7,ease:'power3.out',overwrite:'auto'})};
+    const en=()=>gsap.to(cta,{'--w':'230px','--h':'165px',duration:.5,ease:'power3.out'}),lv=()=>{gsap.to(cta,{'--w':'190px','--h':'140px',duration:.5});if(!roam)startRoam()};
+    cta.addEventListener('pointermove',mv);cta.addEventListener('pointerenter',en);cta.addEventListener('pointerleave',lv);
+    ctx.add(()=>()=>{cta.removeEventListener('pointermove',mv);cta.removeEventListener('pointerenter',en);cta.removeEventListener('pointerleave',lv)});
+  }
+  ctx.add(()=>()=>{roam&&roam.kill()});
+  gsap.to('.cta .lit .bgi img',{scale:1.15,ease:'none',scrollTrigger:{trigger:'.cta',start:'top bottom',end:'bottom top',scrub:true}});
+
+  // подвал: огромное слово едет при прокрутке
+  gsap.fromTo('#giant',{xPercent:-4},{xPercent:-34,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom top',scrub:true}});
+});
+addEventListener('load',()=>ScrollTrigger.refresh());
+addEventListener('beforeunload',()=>window.scrollTo(0,0));
+});
+})();
+</script>
+</body>
+</html>

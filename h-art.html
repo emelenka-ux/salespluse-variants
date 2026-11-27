@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalesPluse — продажи без хаоса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ec;--paper:#fbfaf7;--ink:#121212;--text:#2a2a2a;--muted:#8a857d;--line:#e2ddd4;--lime:#d8f24a;--dark:#141414;--r:28px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{font-weight:500;color:var(--ink);letter-spacing:-.045em}
+.page{max-width:1240px;margin:24px auto;background:var(--paper);border-radius:36px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.in{padding:0 56px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.star{display:inline-block;width:18px;height:18px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:999px}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:14px;border-radius:999px;font-weight:600;font-size:14px;padding:7px 7px 7px 22px;transition:background .3s,color .3s}
+.pill .ar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pill .ar svg{width:15px;height:15px}
+.pill:hover .ar{transform:rotate(-45deg)}
+.pill.dark{background:var(--ink);color:#fff}.pill.dark .ar{background:#fff;color:var(--ink)}
+.pill.light{background:#fff;color:var(--ink)}.pill.light .ar{background:var(--ink);color:#fff}
+.pill.line{border:1px solid var(--line);color:var(--ink);background:transparent}.pill.line .ar{border:1px solid var(--line)}
+.pill.line:hover{background:var(--ink);color:#fff}.pill.line:hover .ar{border-color:transparent;background:#fff;color:var(--ink)}
+.circ{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,border-color .3s}
+.circ svg{width:15px;height:15px}
+.link{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.link svg{width:16px;height:16px;transition:transform .3s}
+.link:hover svg{transform:translateX(4px)}
+
+/* header */
+header{display:flex;align-items:center;gap:40px;padding:26px 56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-.03em}
+.logo .star{width:20px;height:20px}
+nav{display:flex;gap:34px;flex:1;justify-content:center;font-size:14px;font-weight:500;color:#3d3a35}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hr{display:flex;align-items:center;gap:18px}
+.hr .s{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.hr .s svg{width:16px;height:16px}
+.hr .btn{background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;min-height:560px;position:relative}
+.hero .tx{padding:20px 0 60px 56px;position:relative;z-index:2}
+.hero h1{font-size:clamp(52px,6.6vw,92px);line-height:.98}
+.hero .sub{font-size:clamp(20px,2vw,26px);color:#8f8a82;letter-spacing:-.03em;margin:22px 0 38px;font-weight:500}
+.art{position:relative;height:600px;margin-top:-40px}
+.art .disc{position:absolute;left:8%;top:22%;width:330px;height:330px;border-radius:50%;background:var(--lime)}
+.art .arch{position:absolute;left:22%;top:4%;width:62%;height:96%;border-radius:999px 999px 0 0;overflow:hidden;background:#d9d6d0}
+.art .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05);transform:scale(1.08)}
+.art .lily{position:absolute;right:2%;bottom:6%;width:200px;height:200px;border-radius:50%;overflow:hidden;border:8px solid var(--paper)}
+.art .lily img{width:100%;height:100%;object-fit:cover}
+.art svg.orbit{position:absolute;left:-6%;top:6%;width:112%;height:90%;overflow:visible;pointer-events:none}
+.art .spark{position:absolute;width:26px;height:26px;color:var(--ink)}
+.chip{position:absolute;right:4%;top:12%;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;padding:8px 18px 8px 8px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px -14px rgba(0,0,0,.25)}
+.chip .ic{width:38px;height:38px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--lime)}
+.chip .ic svg{width:18px;height:18px}
+.chip b{display:block;font-size:15px;color:var(--ink);letter-spacing:-.02em}
+.chip small{font-size:11px;color:var(--muted)}
+
+/* features */
+.feat{display:grid;grid-template-columns:.75fr 2.25fr;gap:32px;padding:40px 56px 70px;align-items:stretch}
+.feat .lead{display:flex;flex-direction:column;padding-top:20px}
+.feat h2{font-size:clamp(28px,2.6vw,36px);line-height:1.08;margin:16px 0 0}
+.feat .lead .link{margin-top:auto}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1/1.08;background:#e9e6e0}
+.card img{width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1.6));transform-origin:var(--o,60% 35%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(calc(var(--s,1.6) + .08))}
+.card .bar{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-radius:999px;padding:7px 7px 7px 8px;display:flex;align-items:center;gap:10px}
+.card .bar .dot{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--lime);flex:none}
+.card .bar .dot svg{width:14px;height:14px}
+.card .bar .t{flex:1;font-size:13px;font-weight:600;color:var(--ink);line-height:1.15}
+.card .bar small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.card .bar .circ{width:32px;height:32px;background:var(--ink);color:#fff;border:0}
+.card:hover .bar .circ{transform:rotate(-45deg)}
+
+/* how */
+.how{display:grid;grid-template-columns:1fr 1fr .95fr;gap:36px;padding:10px 56px 70px;align-items:center}
+.limecard{position:relative;border-radius:var(--r);background:var(--lime);aspect-ratio:1.15/1;overflow:hidden}
+.limecard img{position:absolute;left:4%;bottom:-6%;width:84%;height:108%;object-fit:cover;object-position:50% 15%;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;border-radius:0 0 0 0}
+.limecard svg.orbit{position:absolute;inset:6% -10% 0 2%;width:110%;height:90%;overflow:visible}
+.limecard .spark{position:absolute;right:20%;top:16%;width:30px;height:30px}
+.how h2{font-size:clamp(30px,2.8vw,40px);line-height:1.06;margin:16px 0 14px}
+.how p{color:#8a857d;line-height:1.55;font-size:15px;margin-bottom:28px}
+.steps{display:grid;gap:12px}
+.step{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 8px;transition:background .3s,border-color .3s}
+.step:hover{background:#fff;border-color:#fff;box-shadow:0 10px 30px -18px rgba(0,0,0,.3)}
+.step .th{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none}
+.step .th img{width:100%;height:100%;object-fit:cover}
+.step .t{flex:1;font-size:14px;font-weight:600;color:var(--ink)}
+.step small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
+.step:hover .circ{transform:rotate(-45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* banner */
+.banner{margin:0 40px 70px;background:var(--dark);border-radius:var(--r);display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;position:relative;min-height:260px}
+.banner .tx{padding:44px 48px;position:relative;z-index:2}
+.banner h2{color:#fff;font-size:clamp(30px,3vw,42px);line-height:1.06}
+.banner h2 em{font-style:normal;color:var(--lime)}
+.banner p{color:#a7a39b;font-size:14px;margin:12px 0 26px}
+.banner .img{position:relative;height:100%;min-height:260px}
+.banner .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.banner .img::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,rgba(20,20,20,.2) 45%,transparent);z-index:1}
+.banner svg.orbit{position:absolute;right:4%;top:10%;width:70%;height:80%;overflow:visible;z-index:2}
+
+/* screens */
+.screens{padding:0 56px 70px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+.shead h2{font-size:clamp(30px,2.8vw,40px);margin-top:12px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sc .im{border-radius:20px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 0 0 1px var(--line);background:#ebe7e0;position:relative}
+.sc .im img{width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.sc:hover .im img{transform:scale(1.04)}
+.sc .im .fav{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center}
+.sc .im .fav svg{width:14px;height:14px}
+.sc .cap{display:flex;align-items:center;gap:10px;margin-top:14px}
+.sc .cap .dot{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;flex:none}
+.sc .cap .dot svg{width:13px;height:13px}
+.sc .cap b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.sc .cap small{font-size:11px;color:var(--muted)}
+
+/* price strip */
+.price{margin:0 56px 70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;padding:34px 0}
+.price .amt{font-size:clamp(48px,5vw,72px);font-weight:500;letter-spacing:-.06em;color:var(--ink);line-height:1}
+.price .amt small{font-size:15px;letter-spacing:0;color:var(--muted);margin-left:6px}
+.periods{display:flex;gap:8px;flex-wrap:wrap}
+.periods button{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#55514a;transition:all .25s}
+.periods button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.price .note{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* footer */
+footer{background:var(--dark);color:#bdb8ae;display:flex;align-items:center;gap:30px;padding:26px 56px;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer .sep{width:1px;height:28px;background:#333}
+footer .fl{display:flex;gap:22px;font-size:13px;flex:1}
+footer .fl a:hover{color:#fff}
+.sub-f{display:flex;align-items:center;gap:14px;font-size:13px}
+.sub-f form{display:flex;align-items:center;border:1px solid #3a3a3a;border-radius:999px;padding:5px 5px 5px 18px;width:300px}
+.sub-f input{flex:1;background:transparent;border:0;color:#fff;font:inherit;font-size:13px}
+.sub-f input:focus{outline:none}
+.sub-f button{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
+.sub-f button svg{width:14px;height:14px}
+.ok{font-size:12px;color:var(--lime);width:100%;text-align:right;min-height:14px}
+.copy{text-align:center;font-size:12px;color:var(--muted);padding:18px 0 30px}
+
+@media (max-width:1100px){.hero,.feat,.how,.banner{grid-template-columns:1fr}.hero .tx{padding:20px 32px 20px}.art{height:480px;margin:0 20px}.feat .lead .link{margin-top:24px}.limecard{max-width:520px}.sgrid{grid-template-columns:repeat(2,1fr)}.price{grid-template-columns:1fr;gap:20px}nav{display:none}.banner .img{min-height:220px}}
+@media (max-width:700px){.page{margin:0;border-radius:0}.in,header,.feat,.how,.screens{padding-left:18px;padding-right:18px}header{gap:12px}.hr .s{display:none}.cards{grid-template-columns:1fr 1fr}.cards .card:nth-child(3){display:none}.banner{margin:0 12px 50px}.banner .tx{padding:32px 24px}.price{margin:0 18px 50px}.art{height:400px}.art .disc{width:220px;height:220px}.art .lily{width:130px;height:130px}.chip{right:0;top:2%}footer{padding:24px 18px}.sub-f form{width:100%}.sub-f{width:100%;flex-wrap:wrap}.shead{flex-direction:column;align-items:flex-start;gap:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" fill="currentColor"/></symbol>
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="page">
+<header>
+  <a class="logo" href="#"><svg class="star"><use href="#star"/></svg>SalesPluse</a>
+  <nav><a href="#feat">Возможности</a><a href="#how">Как работает</a><a href="#screens">Экраны</a><a href="#price">Цены</a></nav>
+  <div class="hr">
+    <a class="s" href="https://app.salespluse.ru" aria-label="Войти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+    <a class="btn" href="#join">Попробовать</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="tx">
+    <h1 class="split">Продажи<br>без хаоса</h1>
+    <p class="sub fade">Клиенты. Договорённости. Оплаты.</p>
+    <a class="pill dark fade" href="#join">Попробовать бесплатно <span class="ar"><svg><use href="#arr"/></svg></span></a>
+  </div>
+  <div class="art" id="art">
+    <div class="disc"></div>
+    <div class="arch"><img src="https://images.unsplash.com/photo-1601887389937-0b02c26b602c?w=1100&q=80&auto=format&fit=crop" alt="Мраморная статуя"></div>
+    <div class="lily"><img src="https://images.unsplash.com/photo-1501973931234-5ac2964cd94a?w=500&q=80&auto=format&fit=crop" alt="Белая лилия"></div>
+    <svg class="orbit" viewBox="0 0 600 520" fill="none"><ellipse cx="300" cy="270" rx="292" ry="150" transform="rotate(-14 300 270)" stroke="#121212" stroke-width="1"/></svg>
+    <svg class="spark" style="left:6%;top:56%"><use href="#star"/></svg>
+    <div class="chip"><span class="ic"><svg><use href="#star"/></svg></span><span><b>Пилот открыт</b><small>бесплатно до запуска</small></span></div>
+  </div>
+</section>
+
+<section class="feat" id="feat">
+  <div class="lead">
+    <div class="eyebrow">Возможности</div>
+    <h2 class="split">Всё, что нужно<br>для продаж</h2>
+    <a class="link" href="#screens">Все экраны <svg><use href="#arr"/></svg></a>
+  </div>
+  <div class="cards">
+    <a class="card" href="#screens"><img src="shots/today.jpg" alt="Экран «Сегодня» в SalesPluse" style="--s:1.9;--o:62% 44%"><div class="bar"><span class="dot"><svg><use href="#star"/></svg></span><span class="t">План на день<small>кому написать сегодня</small></span><span class="circ"><svg><use href="#arr"/></svg></span></div></a>
+    <a class="card" href="#screens"><img src="shots/deals.jpg" alt="Экран «Сделки» в SalesPluse" style="--s:1.7;--o:70% 62%"><div class="bar"><span class="dot"><svg><use href="#star"/></svg></span><span class="t">Воронка сделок<small>от интереса до оплаты</small></span><span class="circ"><svg><use href="#arr"/></svg></span></div></a>
+    <a class="card" href="#screens"><img src="shots/money.jpg" alt="Экран «Деньги» в SalesPluse" style="--s:1.75;--o:52% 62%"><div class="bar"><span class="dot"><svg><use href="#star"/></svg></span><span class="t">Деньги<small>прогноз и поступления</small></span><span class="circ"><svg><use href="#arr"/></svg></span></div></a>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="limecard">
+    <img src="https://images.unsplash.com/photo-1609856699475-6fc22afa6d31?w=900&q=80&auto=format&fit=crop" alt="Мраморная статуя на салатовом фоне">
+    <svg class="orbit" viewBox="0 0 500 420" fill="none"><ellipse cx="250" cy="230" rx="240" ry="120" transform="rotate(12 250 230)" stroke="#121212" stroke-width="1"/></svg>
+    <svg class="spark"><use href="#star"/></svg>
+  </div>
+  <div>
+    <div class="eyebrow">Как это работает</div>
+    <h2 class="split">От первого сообщения до оплаты</h2>
+    <p>Каждый клиент идёт по понятным шагам. Вы всегда знаете, что сделать дальше.</p>
+    <a class="pill line" href="https://app.salespluse.ru">Открыть демо <span class="ar"><svg><use href="#arr"/></svg></span></a>
+  </div>
+  <div class="steps">
+    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1783923762672-436316a41c6d?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Контакт<small>записали за полминуты</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
+    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1670813885725-e3c5391dcd31?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Договорённость<small>следующий шаг в плане</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
+    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1486102515046-44130769cb25?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Сделка<small>этап и вероятность</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
+    <a class="step" href="#screens"><span class="th"><img src="https://images.unsplash.com/photo-1715007803267-f53e225651ff?w=200&q=70&auto=format&fit=crop" alt=""></span><span class="t">Оплата<small>пришло и ожидается</small></span><span class="circ"><svg><use href="#arr"/></svg></span></a>
+  </div>
+</section>
+
+<section class="banner" id="join">
+  <div class="tx">
+    <h2 class="split">Станьте частью<br><em>пилота SalesPluse</em></h2>
+    <p>Бесплатно до запуска. Поможем перенести клиентов из таблицы.</p>
+    <a class="pill light" href="#subscribe">Оставить заявку <span class="ar"><svg><use href="#arr"/></svg></span></a>
+  </div>
+  <div class="img"><img src="https://images.unsplash.com/photo-1567428051128-5f09a0200655?w=1200&q=80&auto=format&fit=crop" alt="Белые лилии на тёмном фоне"><svg class="orbit" viewBox="0 0 400 220" fill="none"><ellipse cx="200" cy="110" rx="190" ry="70" transform="rotate(-10 200 110)" stroke="#d8f24a" stroke-width="1"/><circle class="odot" cx="16" cy="140" r="4" fill="#d8f24a"/></svg></div>
+</section>
+
+<section class="screens" id="screens">
+  <div class="shead"><div><div class="eyebrow">Внутри приложения</div><h2 class="split">Настоящие экраны</h2></div><a class="link" href="https://app.salespluse.ru">Открыть демоверсию <svg><use href="#arr"/></svg></a></div>
+  <div class="sgrid">
+    <div class="sc"><div class="im"><img src="shots/today.jpg" alt="Сегодня"><span class="fav"><svg><use href="#star"/></svg></span></div><div class="cap"><span class="dot"><svg><use href="#star"/></svg></span><span><b>Сегодня</b><small>план и ритм недели</small></span></div></div>
+    <div class="sc"><div class="im"><img src="shots/clients.jpg" alt="Клиенты"><span class="fav"><svg><use href="#star"/></svg></span></div><div class="cap"><span class="dot"><svg><use href="#star"/></svg></span><span><b>Клиенты</b><small>контакты и сделки</small></span></div></div>
+    <div class="sc"><div class="im"><img src="shots/deals.jpg" alt="Сделки"><span class="fav"><svg><use href="#star"/></svg></span></div><div class="cap"><span class="dot"><svg><use href="#star"/></svg></span><span><b>Сделки</b><small>воронка по этапам</small></span></div></div>
+    <div class="sc"><div class="im"><img src="shots/money.jpg" alt="Деньги"><span class="fav"><svg><use href="#star"/></svg></span></div><div class="cap"><span class="dot"><svg><use href="#star"/></svg></span><span><b>Деньги</b><small>прогноз и оплаты</small></span></div></div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div><div class="eyebrow">Один тариф</div><div class="amt"><span id="amt">540</span> ₽<small>/ мес</small></div></div>
+  <div><div class="periods" role="group" aria-label="Срок"><button aria-pressed="false" data-i="0">1 месяц</button><button aria-pressed="false" data-i="1">3 месяца</button><button aria-pressed="false" data-i="2">6 месяцев</button><button aria-pressed="true" data-i="3">12 месяцев</button></div><p class="note" id="pnote">6 480 ₽ за год за одного пользователя · сейчас пилот бесплатный</p></div>
+  <a class="pill dark" href="#join">Попасть в пилот <span class="ar"><svg><use href="#arr"/></svg></span></a>
+</section>
+
+<footer id="subscribe">
+  <a class="logo" href="#"><svg class="star"><use href="#star"/></svg>SalesPluse</a>
+  <span class="sep"></span>
+  <div class="fl"><a href="https://app.salespluse.ru">Войти</a><a href="#">Обработка данных</a><a href="#">Условия пилота</a></div>
+  <div class="sub-f"><span>Заявка на пилот</span><form id="form" novalidate><input type="email" id="e" placeholder="Ваш email" aria-label="Email"><button type="submit" aria-label="Отправить"><svg><use href="#arr"/></svg></button></form></div>
+  <div class="ok" id="ok" role="status"></div>
+</footer>
+</div>
+<div class="copy">© 2026 SalesPluse · Демо-данные на экранах вымышлены</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const totals=[690,1890,3540,6480],months=[1,3,6,12],words=['за месяц','за 3 месяца','за 6 месяцев','за год'];
+$$('.periods button').forEach(b=>b.onclick=()=>{$$('.periods button').forEach(x=>x.setAttribute('aria-pressed',x===b));const i=+b.dataset.i;$('#amt').textContent=fmt(totals[i]/months[i]);$('#pnote').textContent=fmt(totals[i])+' ₽ '+words[i]+' за одного пользователя · сейчас пилот бесплатный'});
+$('#form').onsubmit=e=>{e.preventDefault();$('#ok').textContent=$('#e').value.includes('@')?'Это макет: заявка не отправлена':'Укажите email'};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script>
+(function(){
+if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+gsap.registerPlugin(ScrollTrigger,SplitText,DrawSVGPlugin);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+const mm=gsap.matchMedia();
+mm.add({desktop:'(min-width:1101px)',any:'(min-width:0px)'},ctx=>{
+  const {desktop}=ctx.conditions;
+  // первый экран: спокойная сборка
+  const h=SplitText.create('.hero h1',{type:'lines',mask:'lines'});
+  const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.from(h.lines,{yPercent:105,duration:1.4,stagger:.12})
+    .from('.hero .fade',{y:16,opacity:0,duration:1,stagger:.12},'-=1')
+    .from('.art .arch',{clipPath:'inset(100% 0% 0% 0% round 999px 999px 0 0)',duration:1.6,ease:'expo.inOut'},.1)
+    .from('.art .arch img',{scale:1.35,duration:2.2},.1)
+    .from('.art .disc',{scale:0,duration:1.4,ease:'expo.out'},.5)
+    .from('.art .lily',{scale:0,rotation:-40,duration:1.2,ease:'back.out(1.6)'},.9)
+    .from('.art svg.orbit ellipse',{drawSVG:'0%',duration:2,ease:'power2.inOut'},.7)
+    .from('.art .spark',{scale:0,rotation:-180,duration:1,ease:'back.out(2)'},1.3)
+    .from('.chip',{x:30,opacity:0,duration:1},1.2);
+  gsap.to('.spark, .chip .ic svg',{rotation:'+=360',duration:14,ease:'none',repeat:-1,transformOrigin:'50% 50%'});
+  if(desktop){
+    gsap.to('.art .arch img',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    gsap.to('.art .disc',{y:60,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    gsap.to('.art .lily',{y:-50,rotation:20,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    const art=$('#art'),mx=gsap.quickTo('.art .lily','x',{duration:1,ease:'power3'}),my=gsap.quickTo('.chip','y',{duration:1.2,ease:'power3'});
+    const mv=e=>{const r=art.getBoundingClientRect();mx(((e.clientX-r.left)/r.width-.5)*24);my(((e.clientY-r.top)/r.height-.5)*18)};
+    art.addEventListener('pointermove',mv);ctx.add(()=>()=>art.removeEventListener('pointermove',mv));
+  }
+  // заголовки разделов
+  $$('.split').forEach((el,i)=>{if(el.closest('.hero'))return;const s=SplitText.create(el,{type:'lines',mask:'lines'});gsap.from(s.lines,{yPercent:105,duration:1.2,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+  // карточки и экраны
+  gsap.from('.card',{y:60,opacity:0,duration:1.2,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'.cards',start:'top 85%',once:true}});
+  gsap.from('.sc',{y:60,opacity:0,duration:1.2,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.sgrid',start:'top 88%',once:true}});
+  gsap.from('.step',{x:40,opacity:0,duration:1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.steps',start:'top 85%',once:true}});
+  // салатовая карточка
+  gsap.from('.limecard',{clipPath:'inset(12% 12% 12% 12% round 28px)',duration:1.4,ease:'expo.inOut',scrollTrigger:{trigger:'.limecard',start:'top 85%',once:true}});
+  gsap.from('.limecard img',{y:80,scale:1.1,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'.limecard',start:'top 85%',once:true}});
+  gsap.from('.limecard svg.orbit ellipse',{drawSVG:'0%',duration:2,ease:'power2.inOut',scrollTrigger:{trigger:'.limecard',start:'top 80%',once:true}});
+  // баннер
+  gsap.from('.banner',{y:60,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.banner',start:'top 88%',once:true}});
+  gsap.fromTo('.banner .img img',{scale:1.2},{scale:1,ease:'none',scrollTrigger:{trigger:'.banner',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.banner svg.orbit ellipse',{drawSVG:'0%',duration:2.2,ease:'power2.inOut',scrollTrigger:{trigger:'.banner',start:'top 75%',once:true}});
+  // цена
+  gsap.from('.price > *',{y:30,opacity:0,duration:1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.price',start:'top 88%',once:true}});
+});
+addEventListener('load',()=>ScrollTrigger.refresh());
+});
+})();
+</script>
+</body>
+</html>

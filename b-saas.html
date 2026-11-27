@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вариант B · Светлый SaaS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf8;--ink:#17141a;--muted:#5e5866;--line:#ebe7ef;--wine:#6b2f48;--rose:#e0607e;--coral:#f59e6b;--mint:#2f9e7a;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.bg{position:absolute;inset:0;height:900px;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 30%,transparent 75%)}
+.glow{position:absolute;left:50%;top:380px;width:900px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(224,96,126,.28),rgba(245,158,107,.18) 50%,transparent);filter:blur(30px);z-index:-1}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;margin-top:16px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;position:sticky;top:16px;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand img{width:32px;height:32px;border-radius:8px}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;font-weight:600;font-size:15px;padding:14px 22px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-main{background:var(--ink);color:#fff;box-shadow:0 8px 24px -10px rgba(23,20,26,.6)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(107,47,72,.6);background:var(--wine)}
+.btn-line{background:#fff;border:1px solid var(--line)}
+.btn-line:hover{border-color:#cfc8d6}
+.btn-sm{padding:10px 16px;font-size:14px;border-radius:10px}
+.hero{text-align:center;padding:84px 0 40px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:13px;color:var(--muted);font-weight:500}
+.pill b{background:linear-gradient(90deg,var(--wine),var(--rose));color:#fff;padding:4px 10px;border-radius:999px;font-size:11px;letter-spacing:.06em}
+h1{font-size:clamp(42px,6.6vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:26px auto 22px;max-width:960px}
+.grad{background:linear-gradient(95deg,var(--wine) 0%,var(--rose) 55%,var(--coral) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.lead{font-size:19px;line-height:1.6;color:var(--muted);max-width:620px;margin:0 auto}
+.ctas{display:flex;gap:12px;justify-content:center;margin:34px 0 18px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:6px}
+.trust svg{width:16px;color:var(--mint)}
+/* product */
+.frame{margin:56px auto 0;max-width:1080px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 50px 100px -40px rgba(60,30,50,.35),0 0 0 8px rgba(255,255,255,.6);overflow:hidden;animation:up 1s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes up{from{opacity:0;transform:translateY(40px) scale(.98)}}
+.bar-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fcfbfd}
+.bar-top i{width:11px;height:11px;border-radius:50%;background:#e6e1ea}
+.url{margin-left:16px;font-size:12px;color:var(--muted);background:#f3f0f5;padding:5px 14px;border-radius:8px}
+.app{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;padding:20px;background:#f8f6f9}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left}
+.ph{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin-bottom:14px}
+.ph small{color:var(--muted);font-weight:500}
+.ring{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ring svg{width:58px;height:58px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .r2{stroke:url(#g);stroke-linecap:round;stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset .6s}
+.ring b{font-size:22px}
+.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.cb{width:18px;height:18px;border-radius:6px;border:1.5px solid #cdc5d4;flex:none;transition:.2s;display:grid;place-items:center}
+.task.done .cb{background:var(--mint);border-color:var(--mint)}
+.task.done span{color:#a49cab;text-decoration:line-through}
+.deal{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.tag{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px}
+.t1{background:#f3ecf8;color:#6b3f8e}.t2{background:#fdf0e6;color:#b45a1c}.t3{background:#e5f5ee;color:#1f7a5b}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.up{color:var(--mint);font-size:13px;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:16px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--rose),var(--wine));transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.bars i:nth-child(odd){background:#eadfe7}
+@keyframes grow{from{transform:scaleY(0)}}
+@media (max-width:900px){.app{grid-template-columns:1fr}.links{display:none}}
+@media (max-width:560px){.wrap{padding:0 16px}.hero{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="glow"></div>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="logo.png" alt="">SalesPluse</a>
+    <div class="links"><a href="#">Как работает</a><a href="#">Для кого</a><a href="#">Стоимость</a><a href="#">Вопросы</a></div>
+    <a class="btn btn-main btn-sm" href="#">Войти в пилот</a>
+  </nav>
+  <section class="hero">
+    <span class="pill"><b>ПИЛОТ</b>Лёгкая CRM для личных продаж и маленьких команд</span>
+    <h1>Каждый клиент. <span class="grad">Следующий шаг.</span><br>Всё под контролем.</h1>
+    <p class="lead">Знайте, кому написать сегодня и какие оплаты ещё впереди. Клиенты, договорённости и сделки в одном понятном рабочем дне.</p>
+    <div class="ctas"><a class="btn btn-main" href="#">Получить доступ к пилоту →</a><a class="btn btn-line" href="#">Посмотреть в действии</a></div>
+    <div class="trust">
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3L13 4"/></svg>Без оплаты в пилоте</span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3L13 4"/></svg>Вход по коду, без паролей</span>
+      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3L13 4"/></svg>Экспорт данных в любой момент</span>
+    </div>
+    <div class="frame">
+      <div class="bar-top"><i></i><i></i><i></i><span class="url">app.salespluse.ru</span></div>
+      <div class="app">
+        <div class="panel">
+          <div class="ph">Мой день <small>среда, 25 ноября</small></div>
+          <div class="ring"><svg viewBox="0 0 58 58"><defs><linearGradient id="g"><stop offset="0" stop-color="#6b2f48"/><stop offset="1" stop-color="#f59e6b"/></linearGradient></defs><circle cx="29" cy="29" r="25" stroke="#f0ebf3"/><circle class="r2" id="ring" cx="29" cy="29" r="25"/></svg><div><b id="pct">0%</b><br><small style="color:var(--muted);font-size:12px">плана дня</small></div></div>
+          <div class="task"><i class="cb"></i><span>Обсудить предложение со студией</span></div>
+          <div class="task"><i class="cb"></i><span>Уточнить сроки проекта Nord</span></div>
+          <div class="task"><i class="cb"></i><span>Согласовать следующий платёж</span></div>
+        </div>
+        <div class="panel">
+          <div class="ph">Сделки <small>3 активных</small></div>
+          <div class="deal">Студия Архитект<span class="tag t1">Предложение</span></div>
+          <div class="deal">Nord Studio<span class="tag t2">Переговоры</span></div>
+          <div class="deal">Forma Digital<span class="tag t3">Выиграна</span></div>
+          <div class="deal" style="color:var(--muted)">Прогноз на месяц<b style="color:var(--ink)">312 000 ₽</b></div>
+        </div>
+        <div class="panel">
+          <div class="ph">Деньги <small>ноябрь</small></div>
+          <div class="big">184 500 ₽</div><span class="up">↑ получено 62% от плана</span>
+          <div class="bars"><i style="height:40%;animation-delay:.3s"></i><i style="height:55%;animation-delay:.35s"></i><i style="height:48%;animation-delay:.4s"></i><i style="height:70%;animation-delay:.45s"></i><i style="height:62%;animation-delay:.5s"></i><i style="height:88%;animation-delay:.55s"></i><i style="height:75%;animation-delay:.6s"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+const ts=[...document.querySelectorAll('.task')],ring=document.getElementById('ring'),pct=document.getElementById('pct');
+function upd(){const p=ts.filter(t=>t.classList.contains('done')).length/ts.length;pct.textContent=Math.round(p*100)+'%';ring.style.strokeDashoffset=157*(1-p)}
+ts.forEach(t=>t.onclick=()=>{t.classList.toggle('done');upd()});
+setTimeout(()=>{ts[0].classList.add('done');upd()},1200);
+</script>
+</body>
+</html>

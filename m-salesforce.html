@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalesPluse — каждый клиент под контролем</title>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0b5cd5;--blue-2:#0a4bbf;--blue-d:#032d60;--cyan:#1fe0c8;--sky:#eaf5fe;--violet:#5a1ba9;--green:#2e844a;--green-d:#22683a;--ink:#181818;--text:#3e3e3c;--muted:#6b6b6b;--line:#dddbda}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:3px solid #ffb75d;outline-offset:3px;border-radius:8px}
+.center{text-align:center}
+.h2{font-size:clamp(30px,3.8vw,52px);line-height:1.14}
+.sub{font-size:18px;max-width:700px;margin:16px auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9999px;font-weight:600;font-size:16px;padding:13px 26px;transition:background .15s,color .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 8px 20px -10px rgba(3,45,96,.6)}
+.btn-white{background:#fff;color:var(--blue-d)}.btn-white:hover{background:var(--sky)}
+.btn-out{border:1.5px solid #fff;color:#fff}.btn-out:hover{background:rgba(255,255,255,.14)}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-d)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-d)}
+.btn-sm{padding:9px 18px;font-size:15px}
+
+.promo{background:var(--violet);color:#fff;text-align:center;font-size:14px;padding:11px 16px}
+.promo a{font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-left:10px}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eee}
+.hd{display:flex;align-items:center;height:68px;gap:30px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Montserrat;font-weight:700;font-size:20px;color:var(--blue-d)}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px;flex:1}
+nav a{padding:9px 14px;border-radius:8px;font-size:15px;font-weight:500;color:#2b2b2b}
+nav a:hover{background:var(--sky)}
+.hr{display:flex;align-items:center;gap:10px}
+.icb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--blue-d)}
+.icb:hover{background:var(--sky)}
+.burger{display:none}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#0b5cd5 0%,#0a4fc4 60%,#0b5cd5 100%);color:#fff;text-align:center;padding:84px 0 0;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:clamp(38px,5.6vw,80px);line-height:1.1}
+.hero h1 .acc{color:var(--cyan)}
+.hero .lead{font-size:20px;max-width:720px;margin:24px auto 0;color:#eaf2ff}
+.hero .ctas{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.hero h2{color:#fff;font-size:clamp(24px,2.8vw,38px);margin:84px auto 28px;max-width:880px;line-height:1.25}
+.demo{max-width:1180px;margin:0 auto;background:linear-gradient(180deg,#6a4be0,#3b2aa8);border-radius:28px 28px 0 0;padding:18px 18px 0}
+.tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:4px 4px 18px}
+.tab{display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;border:2px solid transparent;transition:box-shadow .2s}
+.tab svg{width:20px;height:20px}
+.tab:hover{box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
+.tab[aria-selected=true]{border-color:#ffd84d;box-shadow:0 0 0 3px rgba(255,216,77,.35)}
+.tabs .sp{flex:1}
+.ctrl{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}
+.ctrl:hover{background:rgba(255,255,255,.3)}
+.win{position:relative;border-radius:14px 14px 0 0;overflow:hidden;aspect-ratio:16/9;background:#2b0f0c}
+.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0}
+.win img.on{opacity:1}
+.win .cap{position:absolute;left:18px;bottom:18px;background:rgba(3,45,96,.92);color:#fff;border-radius:9999px;padding:10px 18px;font-size:14px;font-weight:600;z-index:2}
+
+/* первый экран: текст слева, ноутбук справа */
+.hgrid{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center;text-align:left}
+.hero .hgrid h1{font-size:clamp(36px,4.5vw,66px);font-weight:600}
+.hero .hgrid .lead{margin:22px 0 0;max-width:560px}
+.hero .hgrid .ctas{justify-content:flex-start}
+.hfacts{list-style:none;display:flex;margin-top:40px;font-size:14px;line-height:1.4;color:#dbe7ff}
+.hfacts li{padding:2px 22px;border-left:1px solid rgba(255,255,255,.28)}
+.hfacts li:first-child{padding-left:0;border-left:0}
+.lap{position:relative;perspective:1700px}
+.lglow{position:absolute;inset:-12% -22% -18% -8%;background:radial-gradient(50% 50% at 55% 50%,rgba(140,110,255,.7),rgba(31,224,200,.18) 55%,transparent 72%);filter:blur(30px)}
+.lapin{position:relative;transform:rotateY(-20deg) rotateX(7deg) rotateZ(1.5deg);transform-style:preserve-3d;transform-origin:60% 50%}
+.lscreen{position:relative;border:11px solid #141a33;border-bottom-width:14px;border-radius:20px 20px 6px 6px;background:#141a33;aspect-ratio:16/10;overflow:hidden;box-shadow:0 50px 90px -30px rgba(2,10,50,.75),inset 0 0 0 1px rgba(255,255,255,.12)}
+.lscreen img{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:8px}
+.lbase{position:relative;height:18px;width:118%;margin-left:-9%;border-radius:3px 3px 22px 22px;background:linear-gradient(180deg,#e9ecfb,#aeb6dc 55%,#7d86b8);box-shadow:0 30px 40px -18px rgba(2,10,50,.7)}
+.lbase::before{content:"";position:absolute;left:50%;top:0;width:16%;height:7px;transform:translateX(-50%);border-radius:0 0 10px 10px;background:#8f98c6}
+.lapin{z-index:2}
+.lfl{position:absolute;width:19%;aspect-ratio:1;border-radius:26%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#b3a2ff 0%,#7c63f5 55%,#5a44d8 100%);border:1px solid rgba(255,255,255,.55);box-shadow:0 24px 46px -14px rgba(60,30,190,.85),0 0 44px rgba(150,130,255,.6),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -10px 22px rgba(60,40,180,.5);transform:translateZ(80px)}
+.lfl svg{width:48%;height:48%;filter:drop-shadow(0 2px 4px rgba(40,20,140,.5))}
+.lf1{left:-15%;top:-12%;rotate:-8deg}
+.lf2{left:-17%;bottom:2%;rotate:9deg}
+.lring{position:absolute;left:-20%;top:-24%;width:140%;height:150%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 22px rgba(175,155,255,1)) drop-shadow(0 0 54px rgba(120,100,255,.9))}
+.lring ellipse{stroke-dasharray:1;stroke-dashoffset:0}
+.lback{z-index:1}
+.lfront{z-index:3}
+@media (max-width:1000px){.hgrid{grid-template-columns:1fr;text-align:center;gap:56px}.hero .hgrid .lead{margin:22px auto 0}.hero .hgrid .ctas,.hfacts{justify-content:center}.lap{max-width:560px;width:84%;margin:0 auto}}
+@media (max-width:640px){.hfacts{font-size:12px}.hfacts li{padding:2px 10px}.lapin{transform:rotateY(-12deg) rotateX(5deg)}.lf1{left:-9%}.lf2{left:-10%}}
+
+/* анимация первого экрана */
+.haur{position:absolute;left:0;right:0;top:0;height:920px;overflow:hidden;pointer-events:none}
+.haur i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.haur i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-18vw;background:#3a8bff}
+.haur i:nth-child(2){width:38vw;height:38vw;right:-8vw;top:4vw;background:#6a4be0}
+.haur i:nth-child(3){width:30vw;height:30vw;left:34vw;top:24vw;background:#12c8c0;opacity:.26}
+.hero>.wrap{position:relative;z-index:1}
+.hero .ctas .btn{transition:background .15s,color .15s}
+.lscreen img{position:absolute;inset:0}
+.lscreen img+img{clip-path:inset(0 100% 0 0)}
+.lsheen{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.5) 50%,transparent 64%)}
+.lring ellipse.comet{stroke-dasharray:.06 .94;opacity:0;stroke-linecap:round}
+
+/* общие анимации */
+.sprog{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;pointer-events:none}
+#rtrack,.lapin,.lfl{will-change:transform}
+.bc::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.95),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
+.bc:hover::before{opacity:1}
+.bc>*:not(.shot){position:relative;z-index:1}
+.bc .shot{z-index:1}
+.sstage{position:relative}
+.sbar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;z-index:3}
+.sitem.on li{animation:liin .5s both .3s}
+.sitem.on li:nth-child(2){animation-delay:.4s}
+.sitem.on li:nth-child(3){animation-delay:.5s}
+@keyframes liin{from{opacity:0;transform:translateX(-14px)}}
+details p{overflow:hidden}
+.final{position:relative;overflow:hidden}
+.final .haur{height:100%}
+.final>.wrap{position:relative;z-index:1}
+@media (max-width:1000px){.sbar{display:none}}
+
+/* strip */
+.strip{background:var(--blue);color:#fff;padding:70px 0 120px;text-align:center;position:relative}
+.strip h2{color:#fff;font-size:clamp(26px,3.2vw,44px);max-width:900px;margin:0 auto;line-height:1.2}
+.roles{overflow:hidden;margin-top:36px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.rtrack{display:flex;gap:56px;width:max-content;font-family:Montserrat;font-weight:600;font-size:24px;white-space:nowrap}
+.curve{position:absolute;left:0;right:0;bottom:-1px;height:90px;width:100%}
+
+/* четыре экрана: одна карточка, текст и экран меняются на месте */
+.sky{background:var(--sky);padding:24px 0 90px}
+.skyhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.skyhead .h2{max-width:660px;font-size:clamp(28px,3.4vw,46px)}
+.snav{display:flex;gap:4px;background:#fff;border-radius:9999px;padding:5px;box-shadow:0 10px 30px -20px rgba(3,45,96,.5);max-width:100%;overflow-x:auto}
+.snav button{padding:10px 20px;border-radius:9999px;font-weight:600;font-size:15px;color:#52607a;white-space:nowrap;transition:background .3s,color .3s}
+.snav button:hover{color:var(--blue-d)}
+.snav button.on{background:var(--blue-d);color:#fff}
+.sstage{background:#fff;border-radius:32px;display:grid;grid-template-columns:.86fr 1.14fr;overflow:hidden;height:min(66vh,590px);min-height:460px;box-shadow:0 30px 60px -42px rgba(3,45,96,.5)}
+.stexts{position:relative}
+.sitem{position:absolute;inset:0;padding:54px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.sitem.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .18s,transform .5s .18s}
+.sitem .k{align-self:flex-start;background:var(--t);color:var(--a);font-weight:700;font-size:14px;border-radius:9999px;padding:6px 15px}
+.sitem h3{font-size:clamp(27px,2.7vw,40px);line-height:1.14;font-weight:600;margin:20px 0 14px}
+.sitem p{font-size:18px;color:#2b2b2b}
+.sitem ul{list-style:none;margin-top:24px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.sitem li{display:flex;gap:12px;font-size:16px;color:var(--ink);font-weight:500}
+.sitem li::before{content:"";flex:none;width:18px;height:3px;border-radius:3px;background:var(--a);margin-top:.62em}
+.svis{background:var(--t);transition:background .6s;position:relative;overflow:hidden}
+.swin{position:absolute;left:46px;top:46px;right:0;bottom:0;border-radius:18px 0 0 0;overflow:hidden;background:#fffdf7;box-shadow:0 30px 60px -20px rgba(3,45,96,.5)}
+.swin img{position:absolute;left:-196px;top:-120px;width:1150px;max-width:none;opacity:0;transform:translateY(26px);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.swin img.on{opacity:1;transform:none}
+@media (max-width:1000px){.sstage{grid-template-columns:1fr;height:auto;min-height:0}.sitem{position:static;display:none;padding:34px;transform:none}.sitem.on{display:flex}.svis{height:320px}.swin{left:28px;top:28px}.swin img{width:880px;left:-150px;top:-92px}}
+@media (max-width:640px){.sitem{padding:26px}.sitem p{font-size:16px}.svis{height:250px}.swin{left:18px;top:18px}.swin img{width:700px;left:-120px;top:-73px}.snav button{padding:9px 14px;font-size:14px}}
+
+/* плитки возможностей (из варианта J) */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.bc{background:#eef4ff;border-radius:30px;padding:28px;min-height:240px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:box-shadow .25s}
+.bc:hover{box-shadow:0 24px 50px -30px rgba(20,30,70,.45)}
+.bc.w{grid-column:span 2}
+.bc h3{font-size:26px;line-height:1.1;font-weight:700}
+.bc p{margin-top:10px;font-size:16px;max-width:300px}
+.bc .more{display:inline-flex;align-items:center;gap:6px;color:#2f6bff;font-weight:600;margin-top:auto;padding-top:18px}
+.bc .more svg{width:16px;height:16px;transition:transform .2s}
+.bc .more:hover svg{transform:translateX(3px)}
+.bc .shot{position:absolute;right:-20px;bottom:-14px;width:58%;border-radius:16px;box-shadow:0 14px 34px -14px rgba(20,30,70,.45);overflow:hidden}
+.bc .big{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;color:#fff;margin-bottom:22px}
+.bc .big svg{width:36px;height:36px}
+.minis{display:flex;gap:10px;margin-top:auto;padding-top:18px}
+.minis span{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+@media (max-width:1000px){.bento{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.bento{grid-template-columns:1fr}.bc.w{grid-column:auto}.bc .shot{position:relative;right:auto;bottom:auto;width:100%!important;margin-top:18px}}
+
+/* «Коротко о главном» (из варианта I) */
+.mos{padding:110px 0;background:var(--sky);font-family:Montserrat,Arial,sans-serif;--lime:#1fe0c8}
+.mos .mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.mos .mhead h2{font-family:Montserrat,Arial,sans-serif;font-size:clamp(36px,5vw,84px);line-height:.98;letter-spacing:-.04em;font-weight:600;color:var(--blue-d)}
+.mos .mhead p{max-width:340px;color:var(--text);line-height:1.55;font-family:Inter,Arial,sans-serif}
+.mos .grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,17vw);gap:14px}
+.mos .tile{position:relative;overflow:hidden;border-radius:18px;background:#d4e6f8}
+.mos .tile img{width:100%;height:118%;object-fit:cover;max-width:none}
+.mos .tile.ph img{filter:grayscale(1) contrast(1.08)}
+.mos .t1{grid-column:1/5;grid-row:1/3}
+.mos .t2{grid-column:5/9;background:linear-gradient(135deg,#0b5cd5,#0a3ea8);color:#fff}
+.mos .t3{grid-column:9/13;background:var(--blue-d);color:#fff}
+.mos .t4{grid-column:5/10}
+.mos .t5{grid-column:10/13}
+.mos .t6{grid-column:1/4;background:#fff;color:var(--blue-d)}
+.mos .t7{grid-column:4/9}
+.mos .t8{grid-column:9/13;background:linear-gradient(135deg,#4a2fb0,#2a1c78);color:#fff}
+.mos .t2,.mos .t3,.mos .t6,.mos .t8{padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.mos .tile .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.mos .tile .big{font-size:clamp(44px,5.6vw,96px);font-weight:700;letter-spacing:-.05em;line-height:.85;color:inherit}
+.mos .tile .big small{font-size:.28em;letter-spacing:-.02em;font-weight:600;margin-left:6px}
+.mos .tile p{font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.2}
+.mos .t8 .big{color:var(--lime)}
+.mos .tile .cap{position:absolute;left:18px;bottom:16px;right:18px;color:#fff;font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.15;z-index:1}
+.mos .t1::after,.mos .t5::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,92,213,.18) 0%,rgba(3,45,96,.1) 50%,rgba(3,45,96,.85))}
+.mos .t6 .big{color:var(--blue)}
+.mos .t5{background:linear-gradient(160deg,#c9defc,#eaf3ff)}
+.mos .t5::after{content:none}
+.mos .t5 .cap{top:22px;bottom:auto;right:45%;font-size:clamp(16px,1.35vw,20px);color:var(--blue-d)}
+.mos .tphone{position:absolute;right:6%;top:13%;width:35%;border:6px solid #141a33;border-radius:24px;overflow:hidden;background:#141a33;rotate:5deg;box-shadow:0 26px 44px -18px rgba(3,45,96,.6)}
+.mos .t5 .tphone img{height:auto;display:block;border-radius:16px}
+@media (max-width:900px){.mos .t5 .cap{right:14px;left:14px;top:14px}.mos .tphone{width:46%;right:10%;top:48%}}
+.mos .tile.shot{background:#2b0f0c}
+.mos .tile.shot img{height:100%;object-position:0 0}
+@media (max-width:900px){.mos{padding:70px 0}.mos .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(44vw,auto)}
+  .mos .t2,.mos .t3,.mos .t6,.mos .t8{padding:18px;gap:14px}.mos .tile p,.mos .tile .cap{font-size:15px}.mos .tile .k{font-size:10px}.mos .tile .big{font-size:46px}.mos .tile .big small{display:block;margin:8px 0 0;font-size:14px}.mos .tile.shot{aspect-ratio:16/10}
+  .mos .t1{grid-column:1/3;grid-row:auto}.mos .t2,.mos .t3,.mos .t5,.mos .t6,.mos .t8{grid-column:auto}.mos .t4,.mos .t7{grid-column:1/3}}
+
+/* day */
+.sec{padding:100px 0}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.dc{border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff;transition:box-shadow .2s,transform .2s}
+.dc:hover{box-shadow:0 16px 40px -18px rgba(3,45,96,.3);transform:translateY(-3px)}
+.dc time{display:inline-block;background:var(--sky);color:var(--blue);font-weight:700;border-radius:9999px;padding:5px 14px;font-size:14px}
+.dc h3{font-size:22px;margin:18px 0 8px}
+.dc .im{margin-top:20px;border-radius:12px;overflow:hidden;height:130px;box-shadow:0 0 0 1px var(--line)}
+.dc .im img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+
+/* who */
+.who{background:var(--blue-d);color:#fff;padding:110px 0}
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:54px}
+.who .h2{color:#fff}
+.whead p{max-width:330px;color:#b9cdea;font-size:17px}
+.wsplit{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.wrow{display:block;width:100%;text-align:left;position:relative;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.42);transition:color .35s,padding .35s}
+.wrow:first-child{border-top:1px solid rgba(255,255,255,.16)}
+.wrow .wt{display:block;font-family:Montserrat,Arial,sans-serif;font-weight:500;font-size:clamp(24px,3vw,42px);letter-spacing:-.02em;line-height:1.1;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.wrow .wd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.wrow .wd span{overflow:hidden;font-size:17px;color:#d5e3f7}
+.wrow .wd span::before{content:"";display:block;height:10px}
+.wrow:hover{color:rgba(255,255,255,.8)}
+.wrow[aria-selected=true]{color:#fff}
+.wrow[aria-selected=true] .wt{transform:translateX(18px);color:var(--cyan)}
+.wrow[aria-selected=true] .wd{grid-template-rows:1fr}
+.wrow[aria-selected=true] .wd span{padding-left:18px}
+.wrow .wbar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--cyan);transform:scaleX(0);transform-origin:left}
+.who.play .wrow[aria-selected=true] .wbar{animation:wfill 6s linear forwards}
+@keyframes wfill{to{transform:scaleX(1)}}
+.wstage{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-height:620px;width:100%;justify-self:end;background:#021a45}
+.wph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.wph img.on{opacity:1;transform:none}
+.wstage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(2,20,52,.82));pointer-events:none}
+.wpath{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;background:#fff;border-radius:18px;padding:16px 18px 18px;color:var(--ink)}
+.wpath small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.wsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wsteps b{position:relative;font-weight:600;font-size:14px;padding-top:14px;opacity:.28}
+.wsteps b::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:4px;background:var(--line)}
+.wsteps b::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:4px;background:var(--blue);transform:scaleX(0);transform-origin:left}
+.wpath.go .wsteps b{animation:wson .5s both;animation-delay:calc(var(--k)*.28s + .25s)}
+.wpath.go .wsteps b::after{animation:wsbar .5s both;animation-delay:calc(var(--k)*.28s + .25s)}
+.wpath.go .wsteps b:last-child::after{background:var(--green)}
+@keyframes wson{to{opacity:1}}
+@keyframes wsbar{to{transform:scaleX(1)}}
+@media (max-width:1000px){.wsplit{grid-template-columns:1fr;gap:34px}.wstage{order:-1;aspect-ratio:4/3;max-height:none}.whead{margin-bottom:34px}}
+@media (max-width:640px){.who{padding:70px 0}.wrow{padding:16px 0}.wstage{aspect-ratio:1/1;border-radius:22px}.wpath{left:12px;right:12px;bottom:12px;padding:12px}.wsteps b{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.wsteps b{opacity:1}.wsteps b::after{transform:none}}
+
+/* price */
+.pbox{max-width:1000px;margin:50px auto 0;border-radius:24px;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;box-shadow:0 20px 50px -30px rgba(3,45,96,.4);border:1px solid var(--line)}
+.pl{padding:44px;background:#fff}
+.pl label{display:flex;justify-content:space-between;font-weight:600;color:var(--ink);margin-bottom:12px}
+.seg{display:flex;background:#f3f2f2;border-radius:9999px;padding:4px;margin-bottom:30px;flex-wrap:wrap}
+.seg button{flex:1;padding:10px 12px;border-radius:9999px;font-size:14px;font-weight:600;color:#444;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pl input[type=range]{width:100%;accent-color:var(--blue)}
+.pl ul{list-style:none;margin-top:30px;display:grid;gap:10px}
+.pl li{display:flex;gap:10px}
+.pl li svg{flex:none;width:20px;height:20px;color:var(--green);margin-top:2px}
+.pr{background:var(--blue-d);color:#fff;padding:44px;display:flex;flex-direction:column}
+.pr .sum{font-family:Montserrat;font-size:clamp(48px,5.6vw,72px);font-weight:500;line-height:1;margin:14px 0 8px;font-variant-numeric:tabular-nums;color:#fff}
+.pr small{color:#bcd3f2;font-size:14px}
+.pr .free{align-self:flex-start;background:var(--cyan);color:#032d36;font-weight:700;font-size:13px;padding:5px 12px;border-radius:9999px;margin-top:18px}
+.pr .btn{margin-top:auto}
+
+/* faq */
+.qa{max-width:880px;margin:44px auto 0;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 4px;font-size:19px;font-weight:600;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--blue);position:relative;transition:transform .25s}
+summary i::before,summary i::after{content:"";position:absolute;left:7px;right:7px;top:12px;height:1.5px;background:var(--blue)}
+summary i::after{transform:rotate(90deg)}
+details[open] summary i{transform:rotate(45deg)}
+details p{padding:0 4px 24px;font-size:16px;max-width:760px}
+
+/* final */
+.final{background:linear-gradient(180deg,#0b5cd5,#0a4bbf);color:#fff;padding:100px 0;text-align:center}
+.final h2{color:#fff;font-size:clamp(32px,4.4vw,58px);line-height:1.1}
+.final h2 .acc{color:var(--cyan)}
+.final p{font-size:19px;margin-top:18px;color:#e3eeff}
+.ff{display:flex;justify-content:center;gap:10px;margin-top:34px;flex-wrap:wrap}
+.ff input{width:340px;max-width:100%;border:0;border-radius:9999px;padding:14px 22px;font:inherit;font-size:16px}
+.final .ok{margin-top:14px;font-size:14px;min-height:20px}
+footer{background:var(--blue-d);color:#c3d3ea;padding:56px 0 34px;font-size:14px}
+.fcols{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+footer h6{color:#fff;font-size:15px;margin-bottom:14px;font-family:Montserrat;font-weight:600}
+footer a{display:block;padding:5px 0}
+footer a:hover{color:#fff}
+.fbot{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:22px;color:#8ea6c8}
+
+@media (max-width:1000px){nav{display:none}.burger{display:grid}.scard{grid-template-columns:1fr;padding:36px;position:relative;top:auto!important}.dgrid,.wgrid{grid-template-columns:1fr 1fr}.pbox{grid-template-columns:1fr}.fcols{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.wrap{padding:0 16px}.hr .btn{display:none}.hero{padding-top:54px}.demo{padding:12px 10px 0;border-radius:20px 20px 0 0}.tab span{display:none}.ctrl{display:none}.win{aspect-ratio:4/3}.win img{object-position:38% 0}.dgrid,.wgrid{grid-template-columns:1fr}.scard{padding:26px}.pl,.pr{padding:28px}.sec,.who{padding:70px 0}.seg{border-radius:18px}.seg button{font-size:13px;padding:9px 6px;flex:1 1 45%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* стекло */
+header{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(1.7) blur(18px);backdrop-filter:saturate(1.7) blur(18px);border-bottom:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px -24px rgba(3,45,96,.5)}
+.lfl{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(170,150,255,.2));-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);border:1px solid rgba(255,255,255,.65);box-shadow:0 24px 46px -14px rgba(40,20,160,.6),0 0 40px rgba(150,130,255,.35),inset 0 2px 0 rgba(255,255,255,.7),inset 0 -12px 24px rgba(120,100,255,.25)}
+.hfacts{align-self:flex-start;display:inline-flex;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:14px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.win .cap{background:rgba(3,45,96,.5);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border:1px solid rgba(255,255,255,.3)}
+.wpath{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.4);color:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45)}
+.wpath small{color:rgba(255,255,255,.82)}
+.wsteps b::before{background:rgba(255,255,255,.3)}
+.wsteps b::after{background:var(--cyan)}
+.wpath.go .wsteps b:last-child::after{background:#8dffb5}
+.ff input{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.5);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.ff input::placeholder{color:rgba(255,255,255,.78)}
+.ff input:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.22)}
+</style>
+</head>
+<body>
+
+<div class="promo">Открыт набор в пилот SalesPluse: бесплатно и без привязки карты<a href="#start">Оставить заявку</a></div>
+
+<header>
+  <i class="sprog" id="sprog"></i>
+  <div class="wrap hd">
+    <a class="logo" href="#"><svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#0b5cd5"/><path d="M6 18h6l3-8 5 15 3.5-9H28" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SalesPluse</a>
+    <nav><a href="#product">Продукт</a><a href="#who">Для кого</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
+    <div class="hr">
+      <a class="icb" href="https://app.salespluse.ru" aria-label="Войти"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></a>
+      <a class="btn btn-green btn-sm" href="#start">Попробовать бесплатно</a>
+      <button class="icb burger" aria-label="Меню"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="haur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="hgrid">
+      <div class="htext">
+        <h1 id="h1">Каждый клиент под контролем,<br><span class="acc">от заявки до оплаты</span></h1>
+    <p class="lead">Клиенты, договорённости, сделки и деньги работают вместе, чтобы вы всегда знали, что делать дальше</p>
+    <div class="ctas"><a class="btn btn-white" href="#start">Попробовать бесплатно</a><a class="btn btn-out" href="https://app.salespluse.ru">Смотреть демо</a></div>
+        <ul class="hfacts"><li>Вся воронка<br>в одном месте</li><li>Контроль сделок<br>и оплат</li><li>Понятная работа<br>команды</li></ul>
+      </div>
+      <div class="lap" id="lap" aria-hidden="true">
+        <div class="lglow"></div>
+        <svg class="lring lback" viewBox="0 0 600 420" fill="none" aria-hidden="true"><defs><linearGradient id="rgb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#b9a8ff"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#8f7bff" stop-opacity=".15"/></linearGradient></defs><g><ellipse class="rline" cx="300" cy="235" rx="292" ry="150" transform="rotate(-13 300 235)" stroke="url(#rgb)" stroke-width="4" pathLength="1"/><ellipse class="comet" cx="300" cy="235" rx="292" ry="150" transform="rotate(-13 300 235)" stroke="#fff" stroke-width="6" pathLength="1"/></g></svg>
+        <div class="lapin" id="lapin">
+          <div class="lscreen"><img src="shots/deals-hd.jpg" alt=""><img src="shots/today-hd.jpg" alt=""><img src="shots/money-hd.jpg" alt=""><img src="shots/clients-hd.jpg" alt=""><span class="lsheen"></span></div>
+          <div class="lbase"></div>
+          <div class="lfl lf1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+          <div class="lfl lf2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+        </div>
+        <svg class="lring lfront" viewBox="0 0 600 420" fill="none" aria-hidden="true"><defs><linearGradient id="rgf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#b9a8ff"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#8f7bff" stop-opacity=".15"/></linearGradient><clipPath id="rcut"><rect x="0" y="262" width="600" height="200"/></clipPath></defs><g clip-path="url(#rcut)"><ellipse class="rline" cx="300" cy="235" rx="292" ry="150" transform="rotate(-13 300 235)" stroke="url(#rgf)" stroke-width="7" pathLength="1"/><ellipse class="comet" cx="300" cy="235" rx="292" ry="150" transform="rotate(-13 300 235)" stroke="#fff" stroke-width="9" pathLength="1"/></g></svg>
+      </div>
+    </div>
+    <h2 id="product">Посмотрите, как выглядит рабочий день в SalesPluse</h2>
+  </div>
+  <div class="wrap">
+    <div class="demo" id="demo">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0b5cd5" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Сегодня</span></button>
+        <button class="tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6b6f" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6"/></svg><span>Клиенты</span></button>
+        <button class="tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="#4a2fb0" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span>Сделки</span></button>
+        <button class="tab" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="#2e844a" stroke-width="2"><path d="M3 17l5-5 4 4 8-8M15 8h5v5"/></svg><span>Деньги</span></button>
+        <span class="sp"></span>
+        <button class="ctrl" id="prev" aria-label="Предыдущий экран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="ctrl" id="next" aria-label="Следующий экран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="ctrl" id="pause" aria-label="Остановить автопрокрутку"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      </div>
+      <div class="win" id="win">
+        <img class="on" src="shots/today-hd.jpg" alt="Экран «Сегодня» в SalesPluse">
+        <img src="shots/clients-hd.jpg" alt="Экран «Клиенты» в SalesPluse" loading="lazy">
+        <img src="shots/deals-hd.jpg" alt="Экран «Сделки» в SalesPluse" loading="lazy">
+        <img src="shots/money-hd.jpg" alt="Экран «Деньги» в SalesPluse" loading="lazy">
+        <span class="cap" id="cap">План на день</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" id="who0">
+  <div class="wrap"><h2>Подходит тем, кто продаёт свои услуги сам или небольшой командой</h2></div>
+  <div class="roles" aria-hidden="true"><div class="rtrack" id="rtrack"><span>Дизайнеры</span><span>Маркетологи</span><span>Консультанты</span><span>Фотографы</span><span>Разработчики</span><span>Студии</span><span>Агентства</span><span>Дизайнеры</span><span>Маркетологи</span><span>Консультанты</span><span>Фотографы</span><span>Разработчики</span><span>Студии</span><span>Агентства</span></div></div>
+  <svg class="curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C 360 0, 1080 0, 1440 90 Z" fill="#eaf5fe"/></svg>
+</section>
+
+<section class="sky" id="screens">
+  <div class="wrap">
+    <div class="skyhead">
+      <h2 class="h2">Четыре экрана вместо таблиц и заметок</h2>
+      <div class="snav"><button type="button" class="on">Сегодня</button><button type="button">Клиенты</button><button type="button">Сделки</button><button type="button">Деньги</button></div>
+    </div>
+    <div class="sstage" id="sstage" style="--t:#dbe8ff">
+      <i class="sbar" id="sbar"></i>
+      <div class="stexts">
+        <div class="sitem on" data-t="#dbe8ff" style="--a:#0b5cd5;--t:#dbe8ff"><span class="k">Сегодня</span><h3>Утром открыли и сразу видно, с чего начать</h3><p>Все звонки, письма и встречи в одном списке</p><ul><li>Просроченное стоит первым</li><li>Кнопка «Выполнить» у каждой задачи</li><li>Видно, сколько сделано за день</li></ul></div>
+        <div class="sitem" data-t="#d3f3ef" style="--a:#0b7a80;--t:#d3f3ef"><span class="k">Клиенты</span><h3>Вся история клиента на одной странице</h3><p>Не нужно искать по переписке, о чём договорились</p><ul><li>Поиск по имени, компании и телефону</li><li>Контактные лица и сделки рядом</li><li>Фильтр по городу и направлению</li></ul></div>
+        <div class="sitem" data-t="#e8defb" style="--a:#5a1ba9;--t:#e8defb"><span class="k">Сделки</span><h3>Понятно, на каком этапе каждая сделка</h3><p>Воронка от первого интереса до оплаты</p><ul><li>Сумма и вероятность на карточке</li><li>Следующая задача прямо в сделке</li><li>Прогноз считается сам</li></ul></div>
+        <div class="sitem" data-t="#dcf3e3" style="--a:#2e844a;--t:#dcf3e3"><span class="k">Деньги</span><h3>Подписанный договор ещё не деньги на счёте</h3><p>Отдельно видно, что пришло и что только ожидается</p><ul><li>Прогноз закрытий на период</li><li>Поступления и ожидаемые оплаты</li><li>Месяц, квартал или всё время</li></ul></div>
+      </div>
+      <div class="svis"><div class="swin"><img class="on" src="shots/today-hd.jpg" alt="План дня в SalesPluse"><img src="shots/clients-hd.jpg" alt="Список клиентов в SalesPluse" loading="lazy"><img src="shots/deals-hd.jpg" alt="Воронка сделок в SalesPluse" loading="lazy"><img src="shots/money-hd.jpg" alt="Деньги в SalesPluse" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="all">
+  <div class="wrap">
+    <div class="center"><h2 class="h2">Всё для продаж<br>в одном месте</h2><p class="sub">Клиенты, сделки, задачи и оплаты связаны между собой</p></div>
+    <div class="bento">
+      <div class="bc w"><h3>Клиенты</h3><p>Контакты, потребность, бюджет и вся история договорённостей</p><a class="more" href="#product">Посмотреть <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></a><div class="shot" style="width:52%"><img src="shots/c-clients2.jpg" alt="" loading="lazy"></div></div>
+      <div class="bc"><span class="big" style="background:#ff5d8f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="3" height="6" rx="1"/></svg></span><h3>Воронка сделок</h3><p>Этапы от интереса до оплаты</p></div>
+      <div class="bc"><span class="big" style="background:#ff9a3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 14l2.5 2.5L16 12"/></svg></span><h3>План на день</h3><p>Что сделать сегодня и что просрочено</p></div>
+      <div class="bc"><span class="big" style="background:#7a4dff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span><h3>Отчёты</h3><p>Сделки и деньги за любой период</p></div>
+      <div class="bc"><span class="big" style="background:#22c3e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6M22 21c0-3-1.5-5-4-5.6"/></svg></span><h3>Команда и роли</h3><p>Руководитель видит всё, менеджер свои сделки</p></div>
+      <div class="bc w"><h3>Прогноз и оплаты</h3><p>Сколько придёт в этом месяце и кто задерживает платёж</p><a class="more" href="#product">Посмотреть <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></a><div class="shot" style="width:44%"><img src="shots/c-forecast.jpg" alt="" loading="lazy"></div></div>
+      <div class="bc w"><h3>Ваши таблицы и календарь</h3><p>Загрузите клиентов из таблицы и выгрузите задачи в календарь</p><div class="minis"><span style="background:#1e7e45">XLS</span><span style="background:#188038">CSV</span><span style="background:#1a73e8">ICS</span><span style="background:#e0383e">31</span></div></div>
+      <div class="bc w"><h3>Вход без пароля и резервные копии</h3><p>Код приходит на почту, а все данные можно скачать одним файлом</p><div class="minis"><span style="background:#0c0b14"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span><span style="background:#2f6bff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <div class="wrap">
+    <div class="whead"><h2 class="h2">Кому подойдёт</h2><p>Выберите своё дело и посмотрите, какой путь проходит сделка</p></div>
+    <div class="wsplit">
+      <div class="wlist" role="tablist" aria-label="Кому подойдёт">
+        <button class="wrow" role="tab" aria-selected="true"><span class="wt">Дизайнерам</span><span class="wd"><span>Заявки из соцсетей, этапы проекта и предоплата</span></span><i class="wbar"></i></button>
+        <button class="wrow" role="tab" aria-selected="false"><span class="wt">Маркетологам</span><span class="wd"><span>Ежемесячные платежи и напоминания о продлении</span></span><i class="wbar"></i></button>
+        <button class="wrow" role="tab" aria-selected="false"><span class="wt">Консультантам</span><span class="wd"><span>От первой встречи до пакета услуг</span></span><i class="wbar"></i></button>
+        <button class="wrow" role="tab" aria-selected="false"><span class="wt">Фотографам</span><span class="wd"><span>Даты съёмок, бронь и доплата</span></span><i class="wbar"></i></button>
+        <button class="wrow" role="tab" aria-selected="false"><span class="wt">Студиям и агентствам</span><span class="wd"><span>Сделки по менеджерам и общая воронка</span></span><i class="wbar"></i></button>
+        <button class="wrow" role="tab" aria-selected="false"><span class="wt">Разработчикам</span><span class="wd"><span>Оценка, оплата по этапам и поддержка</span></span><i class="wbar"></i></button>
+      </div>
+      <div class="wstage">
+        <div class="wph">
+          <img class="on" src="https://images.unsplash.com/photo-1744686909434-fd158fca1c35?w=900&q=78&auto=format&fit=crop" alt="Дизайнер за работой" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1762784574847-16c5100cd1ff?w=900&q=78&auto=format&fit=crop" alt="Маркетологи за ноутбуками" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1511376979163-f804dff7ad7b?w=900&q=78&auto=format&fit=crop" alt="Консультация с клиентом" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1554080353-a576cf803bda?w=900&q=78&auto=format&fit=crop" alt="Фотограф с камерой" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1603195827187-459ab02554a0?w=900&q=78&auto=format&fit=crop" alt="Команда агентства" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1612299273045-362a39972259?w=900&q=78&auto=format&fit=crop" alt="Разработчик за ноутбуком" loading="lazy">
+        </div>
+        <div class="wpath go" id="wpath"><small>Путь сделки</small><div class="wsteps"><b style="--k:0">Заявка</b><b style="--k:1">Бриф</b><b style="--k:2">Предоплата</b><b style="--k:3">Сдача</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mos" id="facts">
+  <div class="wrap">
+    <div class="mhead"><h2>Коротко<br>о главном</h2><p>Без громких обещаний, только то, что уже работает в приложении</p></div>
+    <div class="grid">
+      <div class="tile t1" data-d="up"><img src="https://images.unsplash.com/photo-1682669328101-3a0f8a12d06d?w=1000&q=80&auto=format&fit=crop" alt="Девушка работает за ноутбуком у окна" loading="lazy"><div class="cap">Для тех, кто продаёт сам: дизайнеров, консультантов, небольших студий</div></div>
+      <div class="tile t2" data-d="left"><span class="k">Один тариф</span><div class="big"><span data-n="540">540</span><small>₽ / мес</small></div><span class="k">при оплате за год · пилот бесплатный</span></div>
+      <div class="tile t3" data-d="down"><span class="k">Вход</span><p>Без пароля: код приходит на почту, забывать нечего</p></div>
+      <div class="tile shot t4" data-d="up"><img src="shots/money-hd.jpg" alt="Экран «Деньги»" loading="lazy"></div>
+      <div class="tile t5" data-d="right"><div class="tphone"><img src="shots/m-deals.jpg" alt="SalesPluse на телефоне" loading="lazy"></div><div class="cap">Работает в браузере на телефоне и компьютере</div></div>
+      <div class="tile t6" data-d="right"><span class="k">История</span><div class="big"><span data-n="20">20</span></div><p>версий данных хранится, чтобы всё можно было вернуть</p></div>
+      <div class="tile shot t7" data-d="up"><img src="shots/deals-hd.jpg" alt="Экран «Сделки»" loading="lazy"></div>
+      <div class="tile t8" data-d="left"><span class="k">Ваши данные</span><div class="big">CSV</div><p>Загрузите клиентов из таблицы и заберите всё обратно в любой момент</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="center"><h2 class="h2">Один тариф, все возможности</h2><p class="sub">Выберите срок и число пользователей</p></div>
+    <div class="pbox">
+      <div class="pl">
+        <label>Срок</label>
+        <div class="seg" role="group" aria-label="Срок подписки"><button aria-pressed="false" data-i="0">1 месяц</button><button aria-pressed="false" data-i="1">3 месяца</button><button aria-pressed="false" data-i="2">6 месяцев</button><button aria-pressed="true" data-i="3">12 месяцев</button></div>
+        <label for="seats"><span>Пользователей</span><span id="seatsv">1</span></label>
+        <input type="range" id="seats" min="1" max="15" value="1" step="1">
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Клиенты, сделки, задачи и оплаты</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Режим для одного и для команды с ролями</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Отчёты, выгрузка в таблицу и резервные копии</li>
+        </ul>
+      </div>
+      <div class="pr">
+        <small>Стоимость за срок</small>
+        <div class="sum"><span id="sum">6 480</span> ₽</div>
+        <small id="sumline">540 ₽ в месяц за пользователя, 12 месяцев</small>
+        <span class="free">Сейчас пилот бесплатный</span>
+        <a class="btn btn-white" href="#start" style="margin-top:36px">Попасть в пилот</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding:0 0 100px">
+  <div class="wrap">
+    <div class="center"><h2 class="h2">Частые вопросы</h2></div>
+    <div class="qa">
+      <details open><summary>Чем это лучше таблицы<i></i></summary><p>В таблице клиенты, задачи и оплаты живут на разных листах. Здесь всё связано: открыли клиента и видите его сделки, договорённости и долги</p></details>
+      <details><summary>Подойдёт, если я работаю один<i></i></summary><p>Да. В личном режиме командные разделы скрыты, начать можно с одного клиента и одной задачи</p></details>
+      <details><summary>Нужно ли вносить всё вручную<i></i></summary><p>Клиентов можно загрузить из таблицы CSV. Задачи и договорённости вносятся вручную</p></details>
+      <details><summary>Есть ли приложение для телефона<i></i></summary><p>SalesPluse открывается в браузере на телефоне и компьютере. Отдельного приложения в магазинах пока нет</p></details>
+      <details><summary>Можно ли забрать свои данные<i></i></summary><p>Да, в любой момент: выгрузка в таблицу и полная резервная копия одним файлом</p></details>
+      <details><summary>Что будет после заявки<i></i></summary><p>Мы посмотрим заявку и напишем вам, чтобы договориться о доступе</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="start">
+  <div class="haur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <h2>Пусть у каждой сделки будет <span class="acc">продолжение</span></h2>
+    <p>Оставьте почту, мы откроем доступ к пилоту</p>
+    <form class="ff" id="form" novalidate><input type="email" id="e" placeholder="Ваш email" autocomplete="email" aria-label="Email"><button class="btn btn-white" type="submit">Попробовать бесплатно</button></form>
+    <div class="ok" id="ok" role="status"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="#" style="color:#fff;margin-bottom:14px"><svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#0b5cd5"/><path d="M6 18h6l3-8 5 15 3.5-9H28" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SalesPluse</a><p style="max-width:300px">CRM для тех, кто продаёт свои услуги сам или небольшой командой</p></div>
+      <div><h6>Продукт</h6><a href="#product">Возможности</a><a href="#price">Цены</a><a href="https://app.salespluse.ru">Войти</a></div>
+      <div><h6>Помощь</h6><a href="#faq">Вопросы</a><a href="#start">Заявка на пилот</a></div>
+      <div><h6>Документы</h6><a href="#">Обработка данных</a><a href="#">Условия пилота</a></div>
+    </div>
+    <div class="fbot">© 2026 SalesPluse · Экраны сняты из демоверсии, данные вымышлены</div>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,nf=n=>Math.round(n).toLocaleString('ru-RU');
+// вкладки демо
+const tabs=$$('.tab'),shots=$$('#win img'),cap=$('#cap'),caps=['План на день','Все клиенты в одном списке','Воронка по этапам','Прогноз и поступления'];
+let ti=0,timer=null,playing=!RM;
+function show(i){const prev=ti;ti=(i+4)%4;tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===ti));cap.textContent=caps[ti];
+  if(window.gsap&&!RM&&prev!==ti){gsap.to(shots[prev],{opacity:0,duration:.5});gsap.fromTo(shots[ti],{opacity:0,scale:1.04},{opacity:1,scale:1,duration:.8,ease:'power3.out'});gsap.fromTo(cap,{y:14,opacity:0},{y:0,opacity:1,duration:.5,delay:.2})}
+  else shots.forEach((s,k)=>{s.style.opacity=k===ti?1:0})}
+function loop(){clearInterval(timer);if(playing)timer=setInterval(()=>show(ti+1),5500)}
+tabs.forEach((t,i)=>t.onclick=()=>{show(i);loop()});
+$('#next').onclick=()=>{show(ti+1);loop()};$('#prev').onclick=()=>{show(ti-1);loop()};
+const pb=$('#pause');pb.onclick=()=>{playing=!playing;pb.innerHTML=playing?'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>';pb.setAttribute('aria-label',playing?'Остановить автопрокрутку':'Включить автопрокрутку');loop()};
+shots.forEach((s,k)=>{s.style.opacity=k?0:1});loop();
+// четыре экрана: переключение шага (вкладкой или прокруткой)
+const sNav=$$('.snav button'),sIt=$$('.sitem'),sIm=$$('.swin img'),sSt=$('#sstage');let sCur=0;
+function scr(i){if(i===sCur)return;sCur=i;[sNav,sIt,sIm].forEach(g=>g.forEach((e,k)=>e.classList.toggle('on',k===i)));sSt.style.setProperty('--t',sIt[i].dataset.t)}
+sNav.forEach((b,i)=>b.onclick=()=>window.scrGo?window.scrGo(i):scr(i));
+// кому подойдёт: профессии переключают фото и путь сделки
+const wsec=$('.who'),wrows=$$('.wrow'),wimgs=$$('.wph img'),wpath=$('#wpath'),wsteps=$$('.wsteps b');
+const wpaths=[['Заявка','Бриф','Предоплата','Сдача'],['Договор','Счёт','Оплата','Продление'],['Знакомство','Встреча','Пакет','Оплата'],['Запрос','Бронь','Съёмка','Доплата'],['Заявка','Менеджер','Сделка','Отчёт'],['Оценка','Этап','Оплата','Поддержка']];
+let wi=0,wtimer=null,wvis=false;
+function who(i){wi=(i+6)%6;wrows.forEach((r,k)=>r.setAttribute('aria-selected',k===wi));wimgs.forEach((im,k)=>im.classList.toggle('on',k===wi));
+  wsteps.forEach((b,k)=>b.textContent=wpaths[wi][k]);wpath.classList.remove('go');void wpath.offsetWidth;wpath.classList.add('go')}
+function wloop(){clearInterval(wtimer);wsec.classList.remove('play');if(wvis&&!RM){void wsec.offsetWidth;wsec.classList.add('play');wtimer=setInterval(()=>{who(wi+1);wsec.classList.remove('play');void wsec.offsetWidth;wsec.classList.add('play')},6000)}}
+wrows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>{if(i!==wi){who(i);wloop()}});r.addEventListener('click',()=>{who(i);wloop()});r.addEventListener('focus',()=>{if(i!==wi){who(i);wloop()}})});
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{wvis=e[0].isIntersecting;wloop()},{threshold:.25}).observe(wsec);
+// калькулятор
+const totals=[690,1890,3540,6480],months=[1,3,6,12],mword=['1 месяц','3 месяца','6 месяцев','12 месяцев'];let pidx=3,shown=6480;
+function price(){const seats=+$('#seats').value,t=totals[pidx]*seats;$('#seatsv').textContent=seats;$('#sumline').textContent=nf(totals[pidx]/months[pidx])+' ₽ в месяц за пользователя, '+mword[pidx];
+  if(window.gsap&&!RM){const o={v:shown};gsap.to(o,{v:t,duration:.5,ease:'power3.out',onUpdate:()=>$('#sum').textContent=nf(o.v)})}else $('#sum').textContent=nf(t);shown=t}
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));pidx=+b.dataset.i;price()});
+$('#seats').oninput=price;
+$('#form').onsubmit=e=>{e.preventDefault();$('#ok').textContent=$('#e').value.includes('@')?'Это макет: заявка не отправлена':'Укажите email'};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(function(){
+if(!window.gsap||RM)return;
+gsap.registerPlugin(ScrollTrigger,SplitText);
+ScrollTrigger.clearScrollMemory('manual');
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+const mm=gsap.matchMedia();
+mm.add({desktop:'(min-width:1001px)',all:'(min-width:0px)'},ctx=>{
+  const {desktop}=ctx.conditions;
+  // первый экран: текст выезжает, ноутбук прилетает, крышка открывается, экран загорается
+  const h=SplitText.create('#h1',{type:'lines,words',mask:'lines'});
+  const accW=h.words.filter(w=>w.closest('.acc'));
+  const lids=$$('.lscreen img');
+  gsap.set('.lscreen',{transformOrigin:'50% 100%'});
+  const intro=gsap.timeline({defaults:{ease:'power4.out'}});
+  intro.from('.haur i',{scale:.3,opacity:0,duration:2.4,stagger:.2,ease:'power2.out'},0)
+    .from(h.words,{yPercent:125,rotate:7,duration:1.15,stagger:.06},.1)
+    .fromTo(accW,{color:'#ffffff'},{color:'#1fe0c8',duration:.5,stagger:.09,ease:'none'},.95)
+    .from('.hero .lead',{y:26,opacity:0,filter:'blur(8px)',duration:.9},.75)
+    .from('.hero .ctas > *',{scale:.6,opacity:0,stagger:.12,duration:.9,ease:'back.out(2)'},1)
+    .from('.hfacts li',{y:16,opacity:0,stagger:.08,duration:.6},1.25)
+    .from('#lapin',{xPercent:45,z:-500,rotateY:-70,opacity:0,duration:1.7,ease:'expo.out'},.2)
+    .from('.lglow',{opacity:0,scale:.4,duration:2,ease:'power2.out'},.3)
+    .from('.lscreen',{rotateX:-91,duration:1.3,ease:'power3.inOut'},.85)
+    .fromTo(lids[0],{filter:'brightness(0)'},{filter:'brightness(1)',duration:.7,ease:'power2.in'},1.65)
+    .fromTo('.lsheen',{xPercent:-130,opacity:1},{xPercent:130,duration:1.1,ease:'power2.inOut'},2.05)
+    .from('.lring .rline',{strokeDashoffset:1,duration:1.8,ease:'power2.inOut'},1.3)
+    .to('.lring .comet',{opacity:1,duration:.5},2.9)
+    .from('.lfl',{scale:0,opacity:0,rotation:-140,x:170,y:90,stagger:.16,duration:1.4,ease:'elastic.out(1,.6)'},1.9)
+    .from('.hero h2',{y:30,opacity:0,duration:.8},2.1)
+    .from('#demo',{y:140,opacity:0,duration:1.3,ease:'expo.out'},2.2)
+    .from('.tab, .ctrl',{y:-16,opacity:0,stagger:.05,duration:.5,ease:'back.out(2)'},2.7);
+  if(desktop)gsap.to('#win img',{yPercent:-3,ease:'none',scrollTrigger:{trigger:'#demo',start:'top bottom',end:'bottom top',scrub:true}});
+  // постоянное движение: огонёк бежит по кольцу, плитки парят, фон плавает
+  gsap.to('.lring .comet',{strokeDashoffset:-1,duration:4.5,repeat:-1,ease:'none'});
+  gsap.to('.lf1',{yPercent:-18,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  gsap.to('.lf2',{yPercent:16,duration:3.1,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  gsap.to('.haur i',{x:'random(-90,90)',y:'random(-60,60)',duration:'random(6,10)',repeat:-1,yoyo:true,ease:'sine.inOut',stagger:.6});
+  // экраны в ноутбуке сменяются шторкой с бликом
+  let li=0;
+  const cyc=()=>{if(document.hidden)return;const p=li,n=(li+1)%lids.length;li=n;
+    lids.forEach((im,k)=>gsap.set(im,{zIndex:k===p?1:k===n?2:0,clipPath:k===p?'inset(0% 0% 0% 0%)':'inset(0% 100% 0% 0%)',filter:'none'}));
+    gsap.to(lids[n],{clipPath:'inset(0% 0% 0% 0%)',duration:1.1,ease:'power3.inOut'});
+    gsap.fromTo('.lsheen',{xPercent:-130,opacity:1},{xPercent:130,duration:1.1,ease:'power2.inOut'})};
+  gsap.delayedCall(6.5,function t(){cyc();gsap.delayedCall(4.2,t)});
+  if(desktop){
+    // ноутбук, свечение и кольцо следуют за курсором, кнопки притягиваются
+    const lap=$('#lap'),q=(t,p,d)=>gsap.quickTo(t,p,{duration:d,ease:'power3'});
+    const qx=q(lap,'rotationY',.8),qy=q(lap,'rotationX',.8),gx=q('.lglow','x',1.4),gy=q('.lglow','y',1.4),rx=q('.lring','x',1),ry=q('.lring','y',1);
+    $('.hero').addEventListener('mousemove',e=>{const a=e.clientX/innerWidth-.5,b=e.clientY/innerHeight-.5;qx(a*10);qy(-b*7);gx(a*70);gy(b*50);rx(-a*26);ry(-b*18)});
+    $$('.hero .ctas .btn').forEach(b=>{const bx=q(b,'x',.4),by=q(b,'y',.4);
+      b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();bx((e.clientX-r.left-r.width/2)*.28);by((e.clientY-r.top-r.height/2)*.4)});
+      b.addEventListener('mouseleave',()=>{bx(0);by(0)})});
+    // при прокрутке текст уходит вверх, ноутбук опускается, кольцо растворяется
+    gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=700',scrub:.6,onEnter:()=>intro.progress(1)}})
+      .fromTo('.htext',{y:0,opacity:1},{y:-70,opacity:.3,ease:'none',immediateRender:false},0)
+      .fromTo('#lap',{y:0,scale:1},{y:110,scale:.88,ease:'none',immediateRender:false},0)
+      .fromTo('.lring',{opacity:1,scale:1},{opacity:0,scale:1.3,ease:'none',immediateRender:false},0);
+  }
+  // лента профессий, ускоряется от прокрутки
+  const loopT=gsap.fromTo('#rtrack',{xPercent:0},{xPercent:-50,duration:36,ease:'none',repeat:-1});
+  const rsk=gsap.quickTo('#rtrack','skewX',{duration:.5,ease:'power3'});
+  ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const vel=s.getVelocity(),v=Math.min(Math.abs(vel)/250,6);rsk(gsap.utils.clamp(-14,14,vel/-180));gsap.to(loopT,{timeScale:1+v,duration:.25,overwrite:true,onComplete:()=>{rsk(0);gsap.to(loopT,{timeScale:1,duration:1.2})}})}});
+  // заголовок над лентой проявляется по словам вместе с прокруткой
+  const sw=SplitText.create('.strip h2',{type:'words'});
+  gsap.fromTo(sw.words,{opacity:.22},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.strip',start:'top 82%',end:'top 28%',scrub:.4}});
+  // заголовки разделов
+  $$('.h2, .final h2').forEach(el=>{const s=SplitText.create(el,{type:'lines,words',mask:'lines'});gsap.from(s.words,{yPercent:110,duration:.9,stagger:.04,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+  gsap.utils.toArray('.sub, .intro').forEach(el=>gsap.from(el,{y:20,opacity:0,duration:.8,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+  // четыре экрана: на компьютере раздел закрепляется и шаги переключаются прокруткой
+  const sbarSet=gsap.quickSetter('#sbar','scaleX');
+  if(desktop){const sst=ScrollTrigger.create({trigger:'.sky',start:'top top+=76',end:'+=1500',pin:true,anticipatePin:1,
+      snap:{snapTo:1/3,directional:false,duration:{min:.2,max:.5},delay:.12,ease:'power2.inOut'},onUpdate:sc=>{scr(Math.min(3,Math.round(sc.progress*3)));sbarSet(sc.progress)}});
+    window.scrGo=i=>window.scrollTo({top:sst.start+(sst.end-sst.start)*i/3+2,behavior:'smooth'});
+  }else window.scrGo=null;
+  gsap.from('.sstage',{y:90,opacity:0,scale:.94,rotationX:10,transformPerspective:1200,transformOrigin:'50% 100%',duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'.skyhead',start:'top 85%',once:true}});
+  gsap.from('.snav button',{y:-14,opacity:0,stagger:.06,duration:.5,ease:'back.out(2)',scrollTrigger:{trigger:'.skyhead',start:'top 85%',once:true}});
+  gsap.set('.bc',{y:80,opacity:0,scale:.9});ScrollTrigger.batch('.bc',{start:'top 92%',once:true,onEnter:b=>gsap.to(b,{y:0,opacity:1,scale:1,stagger:.09,duration:1.1,ease:'expo.out'})});
+  gsap.from('.bc .shot',{x:60,opacity:0,duration:1,ease:'power3.out',stagger:.15,scrollTrigger:{trigger:'.bento',start:'top 75%',once:true}});
+  gsap.from('.bc .big, .minis span',{scale:0,rotation:-40,duration:.7,ease:'back.out(2.2)',stagger:.06,scrollTrigger:{trigger:'.bento',start:'top 75%',once:true}});
+  // «Коротко о главном»: плитки раскрываются, цифры считаются
+  const tfrom={up:'inset(100% 0% 0% 0% round 18px)',down:'inset(0% 0% 100% 0% round 18px)',left:'inset(0% 100% 0% 0% round 18px)',right:'inset(0% 0% 0% 100% round 18px)'};
+  $$('.mos .tile').forEach((t,i)=>{
+    gsap.fromTo(t,{clipPath:tfrom[t.dataset.d]||tfrom.up},{clipPath:'inset(0% 0% 0% 0% round 18px)',duration:1.3,ease:'expo.inOut',delay:(i%3)*.08,scrollTrigger:{trigger:t,start:'top 92%',once:true}});
+    const img=t.querySelector('img');if(img&&!t.classList.contains('shot'))gsap.fromTo(img,{yPercent:-13},{yPercent:0,ease:'none',scrollTrigger:{trigger:t,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  $$('.mos [data-n]').forEach(el=>{const o={v:0},to=+el.dataset.n;gsap.to(o,{v:to,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v),scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+  const mh=SplitText.create('.mos .mhead h2',{type:'lines',mask:'lines'});
+  gsap.from(mh.lines,{yPercent:105,duration:1.3,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.mos .mhead',start:'top 85%',once:true}});
+  gsap.from('.wrow',{y:36,opacity:0,stagger:.07,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.wsplit',start:'top 82%',once:true}});
+  gsap.fromTo('.wstage',{clipPath:'inset(100% 0% 0% 0% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 28px)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:'.wsplit',start:'top 82%',once:true}});
+  gsap.from('.whead p',{y:20,opacity:0,duration:.8,scrollTrigger:{trigger:'.whead',start:'top 88%',once:true}});
+  // цена: половины съезжаются, пункты и плашка появляются по очереди, сумма досчитывается
+  gsap.timeline({scrollTrigger:{trigger:'.pbox',start:'top 84%',once:true}})
+    .from('.pl',{xPercent:-14,opacity:0,duration:1,ease:'power3.out'},0).from('.pr',{xPercent:14,opacity:0,duration:1,ease:'power3.out'},0)
+    .from('.seg button',{y:10,opacity:0,stagger:.06,duration:.4},.3).from('.pl li',{x:-20,opacity:0,stagger:.1,duration:.6},.45)
+    .from('.pr .free',{scale:0,duration:.7,ease:'back.out(2.4)'},.65).from('.pr .btn',{y:20,opacity:0,duration:.6},.75)
+    .add(()=>{const o={v:0};gsap.to(o,{v:shown,duration:1.3,ease:'power3.out',onUpdate:()=>$('#sum').textContent=nf(o.v)})},.15);
+  gsap.from('.qa details',{y:24,opacity:0,stagger:.06,duration:.7,scrollTrigger:{trigger:'.qa',start:'top 88%',once:true}});
+  gsap.from('.final p, .ff > *',{y:24,opacity:0,stagger:.1,duration:.8,scrollTrigger:{trigger:'.final',start:'top 70%',once:true}});
+  // вопросы: ответ плавно раскрывается и сворачивается
+  $$('.qa details').forEach(d=>{const p=d.querySelector('p');d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();
+    if(d.open)gsap.to(p,{height:0,opacity:0,paddingBottom:0,duration:.35,ease:'power2.inOut',onComplete:()=>{d.open=false;gsap.set(p,{clearProps:'all'})}});
+    else{d.open=true;gsap.from(p,{height:0,opacity:0,paddingBottom:0,duration:.5,ease:'power3.out',clearProps:'all'})}})});
+  // финал раскрывается из скруглённой плашки, подвал появляется по колонкам
+  gsap.fromTo('.final',{clipPath:'inset(10% 5% 0% 5% round 48px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.final',start:'top 96%',end:'top 38%',scrub:.5}});
+  gsap.from('.fcols > *',{y:30,opacity:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 94%',once:true}});
+  // полоска прогресса чтения в шапке
+  gsap.to('#sprog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
+  if(desktop){
+    // окно с экранами наклонено и выпрямляется при прокрутке
+    gsap.fromTo('#win',{rotationX:14,transformPerspective:1400,transformOrigin:'50% 0%'},{rotationX:0,ease:'none',scrollTrigger:{trigger:'#demo',start:'top 95%',end:'top 35%',scrub:.5}});
+    // плитки наклоняются за курсором, по ним ходит блик
+    const tilt=(sel,max)=>$$(sel).forEach(c=>{gsap.set(c,{transformPerspective:900});const rx=gsap.quickTo(c,'rotationX',{duration:.5,ease:'power3'}),ry=gsap.quickTo(c,'rotationY',{duration:.5,ease:'power3'});
+      c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;ry((a-.5)*max);rx(-(b-.5)*max);c.style.setProperty('--mx',a*100+'%');c.style.setProperty('--my',b*100+'%')});
+      c.addEventListener('mouseleave',()=>{rx(0);ry(0)})});
+    tilt('.bc',7);tilt('.mos .tile',5);
+    // кнопки в финале и шапке притягиваются к курсору
+    $$('.ff .btn, header .btn-green').forEach(b=>{const bx=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}),by=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});
+      b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();bx((e.clientX-r.left-r.width/2)*.28);by((e.clientY-r.top-r.height/2)*.4)});
+      b.addEventListener('mouseleave',()=>{bx(0);by(0)})});
+  }
+});
+addEventListener('load',()=>ScrollTrigger.refresh());
+});
+})();
+</script>
+</body>
+</html>
