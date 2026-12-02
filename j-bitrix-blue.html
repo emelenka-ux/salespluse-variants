@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalesPluse помогает доводить сделки до оплаты</title>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0b14;--text:#3b3e4a;--muted:#7b8090;--blue:#2f6bff;--blue-d:#1f4fd6;--sky:#eef4ff;--lav:#f1effd;--violet:#7a4dff;--green:#12b25a;--green-d:#0d9a4c;--card:#f3f6fb;--line:#e4e8f0;--orange:#ff9a3d;--pink:#ff5d8f;--cyan:#22c3e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Onest,Arial,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{color:var(--ink);font-weight:700;letter-spacing:-.025em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid #9db9ff;outline-offset:2px;border-radius:10px}
+.center{text-align:center}
+.h2{font-size:clamp(34px,4.6vw,64px);line-height:1.04}
+.sub{font-size:19px;color:var(--text);max-width:640px;margin:18px auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:18px;border-radius:22px;padding:19px 26px;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 10px 24px -10px rgba(18,178,90,.7)}
+.btn-green:hover{background:var(--green-d)}
+.btn-violet{background:var(--violet);color:#fff}
+.btn-violet:hover{background:#6639f0}
+.btn-white{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.btn-gray{background:var(--card);color:var(--ink)}
+.btn-sm{font-size:15px;padding:13px 18px;border-radius:16px}
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600}
+.more svg{width:16px;height:16px;transition:transform .2s}
+.more:hover svg{transform:translateX(3px)}
+.ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
+.ico svg{width:16px;height:16px}
+
+/* promo + header */
+.promo{background:var(--blue);color:#fff;text-align:center;font-size:15px;font-weight:500;padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+.promo a{background:#fff;color:var(--ink);font-weight:700;border-radius:12px;padding:7px 14px;font-size:14px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+.hd{display:flex;align-items:center;height:78px;gap:34px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;color:var(--blue);letter-spacing:-.03em}
+.logo svg{width:30px;height:30px}
+.logo b{color:var(--ink);font-weight:800}
+nav{display:flex;gap:26px;flex:1;font-weight:600;font-size:16px;color:var(--ink)}
+nav a:hover{color:var(--blue)}
+.hr{display:flex;gap:10px;align-items:center}
+.burger{display:none;width:42px;height:42px;place-items:center}
+
+/* hero */
+.hero{position:relative;padding:92px 0 60px;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(44px,6.6vw,92px);line-height:1;font-weight:800;position:relative;z-index:2}
+.hero .btn{margin-top:38px;position:relative;z-index:2}
+.hero small{display:block;margin-top:22px;color:var(--muted);font-size:14px;position:relative;z-index:2}
+.tile{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 44px -18px rgba(20,30,70,.4),0 0 0 1px rgba(20,30,70,.06);z-index:1}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .bd{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 3px #fff}
+.tile .bd svg{width:16px;height:16px}
+.tl1{left:4%;top:70px;width:190px;height:114px}
+.tl2{left:1.5%;top:230px;width:240px;height:72px}
+.tl3{left:7%;top:340px;width:170px;height:128px}
+.tr1{right:5%;top:66px;width:170px;height:86px}
+.tr2{right:2%;top:196px;width:176px;height:182px}
+.tr3{right:9%;top:410px;width:220px;height:66px}
+.tilewrap{position:absolute;inset:0;pointer-events:none}
+.tilewrap .tile{overflow:visible}
+.tilewrap .tile img{border-radius:22px}
+
+/* tools + device */
+.tools{padding:10px 0 80px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:900px;margin:0 auto}
+.pill{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px 20px;font-weight:700;font-size:17px;color:var(--ink);transition:background .2s,box-shadow .2s,transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill[aria-selected=true]{background:#fff;box-shadow:0 10px 30px -12px rgba(20,30,70,.35),0 0 0 1.5px var(--blue)}
+.stage{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start;margin-top:44px}
+.sidelist{display:grid;gap:18px;padding-top:40px;text-align:left}
+.sidelist span{font-weight:600;font-size:17px;color:#a3a8b5;transition:color .3s}
+.sidelist span.on{color:var(--ink)}
+.devices{position:relative;padding-right:110px}
+.laptop{position:relative;background:#16161d;border-radius:22px 22px 0 0;padding:14px 14px 0;box-shadow:0 40px 80px -40px rgba(20,30,70,.5)}
+.laptop::before{content:"";position:absolute;left:50%;top:5px;width:70px;height:6px;border-radius:4px;background:#2b2b35;transform:translateX(-50%)}
+.laptop .scr{position:relative;border-radius:10px 10px 0 0;overflow:hidden;aspect-ratio:16/10;background:#2b0f0c}
+.laptop .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0;transition:opacity .5s}
+.laptop .scr img.on{opacity:1}
+.lbase{height:16px;background:linear-gradient(#d9dce3,#b9bdc7);border-radius:0 0 18px 18px;margin:0 -34px;position:relative}
+.lbase::after{content:"";position:absolute;left:50%;top:0;width:120px;height:7px;background:#a5a9b3;border-radius:0 0 8px 8px;transform:translateX(-50%)}
+.phone{position:absolute;right:0;bottom:-10px;width:210px;background:#16161d;border-radius:34px;padding:9px;box-shadow:0 30px 60px -24px rgba(20,30,70,.6)}
+.phone .scr{border-radius:26px;overflow:hidden;aspect-ratio:9/18.4;background:#2b0f0c}
+.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.demo-note{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
+.tools .cta{text-align:center;margin-top:36px}
+
+/* facts */
+.facts{padding:40px 0 90px}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.fact{background:var(--card);border-radius:26px;padding:28px;text-align:left}
+.fact b{display:block;font-size:clamp(34px,3.6vw,52px);font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.fact>span{display:block;margin-top:12px;font-size:16px;font-weight:500}
+
+/* lavender block */
+.lav{background:var(--lav);border-radius:40px;padding:72px 40px 56px;text-align:center}
+.lav .acts{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.daycards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px;text-align:left}
+.dc{background:#fff;border-radius:26px;padding:24px;box-shadow:0 14px 40px -24px rgba(60,40,140,.35)}
+.dc time{display:inline-block;background:var(--lav);color:var(--violet);font-weight:800;border-radius:10px;padding:5px 10px;font-size:14px}
+.dc h3{font-size:22px;margin:14px 0 8px}
+.dc p{font-size:15px}
+.dc .im{margin-top:18px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);height:120px}
+.dc .im img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+
+/* bento */
+.sec{padding:100px 0}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.bc{background:var(--sky);border-radius:30px;padding:28px;min-height:240px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.bc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(20,30,70,.45)}
+.bc.w{grid-column:span 2}
+.bc h3{font-size:26px;line-height:1.1}
+.bc p{margin-top:10px;font-size:16px;max-width:300px}
+.bc .more{margin-top:auto;padding-top:18px}
+.bc .shot{position:absolute;right:-20px;bottom:-14px;width:58%;border-radius:16px;box-shadow:0 14px 34px -14px rgba(20,30,70,.45);overflow:hidden}
+.bc .big{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;color:#fff;margin-bottom:22px}
+.bc .big svg{width:36px;height:36px}
+.minis{display:flex;gap:10px;margin-top:auto;padding-top:18px}
+.minis span{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+
+/* who */
+.who{background:var(--card);border-radius:40px;padding:72px 40px}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.wc{background:#fff;border-radius:26px;padding:26px;display:flex;gap:16px;align-items:flex-start;transition:transform .25s}
+.wc:hover{transform:translateY(-3px)}
+.wc .ico{width:48px;height:48px;border-radius:15px}
+.wc .ico svg{width:24px;height:24px}
+.wc h3{font-size:20px}
+.wc p{font-size:15px;margin-top:6px}
+
+/* price */
+.pbox{background:var(--sky);border-radius:40px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:48px}
+.pbox label{display:flex;justify-content:space-between;font-weight:700;color:var(--ink);margin-bottom:12px}
+.per{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:30px}
+.per button{background:#fff;border-radius:16px;padding:14px 4px;font-weight:700;color:var(--ink);transition:.2s}
+.per button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pbox input[type=range]{width:100%;accent-color:var(--blue);height:6px}
+.total{background:#fff;border-radius:30px;padding:36px;text-align:center;box-shadow:0 20px 50px -30px rgba(20,30,70,.4)}
+.total .sum{font-size:clamp(54px,7vw,96px);font-weight:800;color:var(--ink);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.total .sum small{font-size:.36em;margin-left:6px}
+.total p{margin:14px 0 24px;font-size:16px}
+.total .free{display:inline-block;background:#e4f8ec;color:#0d7a3d;font-weight:700;border-radius:12px;padding:7px 12px;font-size:14px;margin-bottom:18px}
+
+/* faq */
+.qa{max-width:860px;margin:44px auto 0;display:grid;gap:12px}
+details{background:var(--card);border-radius:22px;padding:0 26px;transition:background .2s}
+details[open]{background:var(--sky)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:20px;font-weight:700;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:34px;height:34px;border-radius:12px;background:#fff;position:relative}
+summary i::before,summary i::after{content:"";position:absolute;left:10px;right:10px;top:16px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s}
+summary i::after{transform:rotate(90deg)}
+details[open] summary i::after{transform:rotate(0)}
+details p{padding:0 50px 24px 0;font-size:17px}
+
+/* final */
+.final{background:linear-gradient(120deg,#2f6bff,#22c3e6);border-radius:40px;padding:80px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.final h2{color:#fff;font-size:clamp(36px,5vw,70px);line-height:1.02;font-weight:800}
+.final p{font-size:19px;margin-top:16px;opacity:.95}
+.ff{display:flex;justify-content:center;gap:10px;margin-top:34px;flex-wrap:wrap;position:relative;z-index:1}
+.ff input{width:340px;max-width:100%;border:0;border-radius:22px;padding:19px 22px;font:inherit;font-size:17px}
+.ff input:focus{outline:3px solid rgba(255,255,255,.6)}
+.final .ok{margin-top:14px;font-size:14px;min-height:20px}
+.final .tile{box-shadow:0 20px 50px -20px rgba(0,0,40,.5)}
+.ft1{left:3%;top:40px;width:200px;height:120px;transform:rotate(-6deg)}
+.ft2{right:3%;bottom:36px;width:190px;height:96px;transform:rotate(5deg)}
+
+footer{padding:50px 0 40px;color:var(--muted);font-size:15px}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.frow nav{flex:none;font-weight:500;font-size:15px;color:var(--muted)}
+
+@media (max-width:1180px){.tile.hide-m{display:none}.tl1,.tl2,.tl3{left:1%}.tr1,.tr2,.tr3{right:1%}}
+@media (max-width:1000px){nav{display:none}.burger{display:grid}.tilewrap{display:none}.stage{grid-template-columns:1fr}.sidelist{display:flex;justify-content:center;gap:22px;padding:0}.fgrid,.wgrid{grid-template-columns:1fr 1fr}.daycards{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr}.pbox{grid-template-columns:1fr;padding:34px}.final .tile{display:none}}
+@media (max-width:640px){.wrap{padding:0 16px}.hr .btn-green{display:none}.hero{padding:56px 0 40px}.pill{font-size:15px;padding:11px 14px}.devices{padding-right:0}.phone{width:120px;right:6px;bottom:-6px;border-radius:22px;padding:6px}.phone .scr{border-radius:17px}.lbase{margin:0 -8px}.fgrid,.wgrid,.bento{grid-template-columns:1fr}.bc.w{grid-column:auto}.lav,.who,.final{border-radius:28px;padding:48px 20px}.sec{padding:70px 0}.per{grid-template-columns:1fr 1fr}summary{font-size:17px}details p{padding-right:0;font-size:15px}.btn{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="promo">Открыт набор в пилот SalesPluse: бесплатно до запуска и без привязки карты <a href="#start">Оставить заявку</a></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#"><svg viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="9" fill="#2f6bff"/><path d="M5 16h5l2.5-7 4.5 13 3-8h5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sales<b>Pluse</b></a>
+    <nav><a href="#tools">Возможности</a><a href="#day">Один день</a><a href="#who">Кому подойдёт</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
+    <div class="hr"><a class="btn btn-green btn-sm" href="#start">Попробовать бесплатно</a><a class="btn btn-gray btn-sm" href="https://app.salespluse.ru">Войти</a><button class="burger" aria-label="Меню"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="tilewrap" aria-hidden="true">
+    <div class="tile tl1"><img src="shots/c-forecast.jpg" alt=""><span class="bd" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 17l5-5 4 4 8-8"/></svg></span></div>
+    <div class="tile tl2 hide-m"><img src="shots/c-task.jpg" alt="" style="object-position:0 0"><span class="bd" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></div>
+    <div class="tile tl3"><img src="shots/c-rhythm.jpg" alt=""><span class="bd" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18"/></svg></span></div>
+    <div class="tile tr1"><img src="shots/c-percent.jpg" alt=""><span class="bd" style="background:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span></div>
+    <div class="tile tr2"><img src="shots/c-deal.jpg" alt="" style="object-position:0 0"><span class="bd" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/></svg></span></div>
+    <div class="tile tr3 hide-m"><img src="shots/c-clients.jpg" alt="" style="object-position:0 100%"><span class="bd" style="background:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span></div>
+  </div>
+  <div class="wrap">
+    <h1 id="h1">SalesPluse<br>помогает доводить<br>сделки до оплаты</h1>
+    <a class="btn btn-green" href="#start">Попробовать бесплатно</a>
+    <small>Пилот бесплатный, карта не нужна</small>
+  </div>
+</section>
+
+<section class="tools" id="tools">
+  <div class="wrap">
+    <div class="pills" role="tablist">
+      <button class="pill" role="tab" aria-selected="true">Сегодня <span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>
+      <button class="pill" role="tab" aria-selected="false">Клиенты <span class="ico" style="background:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span></button>
+      <button class="pill" role="tab" aria-selected="false">Сделки <span class="ico" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="3" height="6" rx="1"/></svg></span></button>
+      <button class="pill" role="tab" aria-selected="false">Деньги <span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 17l5-5 4 4 8-8"/></svg></span></button>
+    </div>
+    <div class="stage">
+      <div class="sidelist" id="sidelist"><span class="on">План дня</span><span>Ритм недели</span></div>
+      <div>
+        <div class="devices">
+          <div class="laptop"><div class="scr" id="scr">
+            <img class="on" src="shots/today-hd.jpg" alt="Экран «Сегодня» в SalesPluse">
+            <img src="shots/clients-hd.jpg" alt="Экран «Клиенты» в SalesPluse" loading="lazy">
+            <img src="shots/deals-hd.jpg" alt="Экран «Сделки» в SalesPluse" loading="lazy">
+            <img src="shots/money-hd.jpg" alt="Экран «Деньги» в SalesPluse" loading="lazy">
+          </div></div>
+          <div class="lbase"></div>
+          <div class="phone"><div class="scr"><img id="mshot" src="shots/m-today.jpg" alt="SalesPluse на телефоне"></div></div>
+        </div>
+        <p class="demo-note">Настоящие экраны приложения из демоверсии, данные вымышлены</p>
+      </div>
+    </div>
+    <div class="cta"><a class="btn btn-green" href="#start">Попробовать бесплатно</a></div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap center">
+    <h2 class="h2">Просто начать,<br>легко вести каждый день</h2>
+    <div class="fgrid">
+      <div class="fact"><b><span data-n="5">5</span> минут</b><span>чтобы добавить первого клиента и задачу</span></div>
+      <div class="fact"><b><span data-n="0">0</span> ₽</b><span>стоит пилот, карту не спрашиваем</span></div>
+      <div class="fact"><b><span data-n="20">20</span> версий</b><span>данных хранится, чтобы всё можно было вернуть</span></div>
+      <div class="fact"><b>CSV</b><span>загрузка клиентов из таблицы и выгрузка обратно</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="day" style="padding:0 0 20px">
+  <div class="wrap">
+    <div class="lav">
+      <h2 class="h2">Один день с SalesPluse</h2>
+      <p class="sub">Приложение само подсказывает, что делать дальше, и считает деньги</p>
+      <div class="acts"><a class="btn btn-violet" href="https://app.salespluse.ru">Открыть демо</a><a class="btn btn-white" href="#start">Попасть в пилот</a></div>
+      <div class="daycards">
+        <div class="dc"><time>09:30</time><h3>Открыли план дня</h3><p>Четыре задачи, просроченная стоит первой</p><div class="im"><img src="shots/c-plan.jpg" alt="План дня в SalesPluse" loading="lazy"></div></div>
+        <div class="dc"><time>11:20</time><h3>Отправили предложение</h3><p>Сделка сама перешла на следующий этап</p><div class="im"><img src="shots/c-deal.jpg" alt="Карточка сделки в SalesPluse" loading="lazy"></div></div>
+        <div class="dc"><time>14:00</time><h3>Пришла оплата</h3><p>Отметили поступление, прогноз пересчитался</p><div class="im"><img src="shots/c-money4.jpg" alt="Деньги в SalesPluse" loading="lazy"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="center"><h2 class="h2">Всё для продаж<br>в одном месте</h2><p class="sub">Клиенты, сделки, задачи и оплаты связаны между собой</p></div>
+    <div class="bento">
+      <div class="bc w"><h3>Клиенты</h3><p>Контакты, потребность, бюджет и вся история договорённостей</p><a class="more" href="#tools">Посмотреть <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></a><div class="shot" style="width:52%"><img src="shots/c-clients2.jpg" alt="" loading="lazy"></div></div>
+      <div class="bc"><span class="big" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="3" height="6" rx="1"/></svg></span><h3>Воронка сделок</h3><p>Этапы от интереса до оплаты</p></div>
+      <div class="bc"><span class="big" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 14l2.5 2.5L16 12"/></svg></span><h3>План на день</h3><p>Что сделать сегодня и что просрочено</p></div>
+      <div class="bc"><span class="big" style="background:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span><h3>Отчёты</h3><p>Сделки и деньги за любой период</p></div>
+      <div class="bc"><span class="big" style="background:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6M22 21c0-3-1.5-5-4-5.6"/></svg></span><h3>Команда и роли</h3><p>Руководитель видит всё, менеджер свои сделки</p></div>
+      <div class="bc w"><h3>Прогноз и оплаты</h3><p>Сколько придёт в этом месяце и кто задерживает платёж</p><a class="more" href="#tools">Посмотреть <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></a><div class="shot" style="width:44%"><img src="shots/c-forecast.jpg" alt="" loading="lazy"></div></div>
+      <div class="bc w"><h3>Ваши таблицы и календарь</h3><p>Загрузите клиентов из таблицы и выгрузите задачи в календарь</p><div class="minis"><span style="background:#1e7e45">XLS</span><span style="background:#188038">CSV</span><span style="background:#1a73e8">ICS</span><span style="background:#e0383e">31</span></div></div>
+      <div class="bc w"><h3>Вход без пароля и резервные копии</h3><p>Код приходит на почту, а все данные можно скачать одним файлом</p><div class="minis"><span style="background:var(--ink)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span><span style="background:var(--blue)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="who" style="padding:0 0 20px">
+  <div class="wrap">
+    <div class="who">
+      <div class="center"><h2 class="h2">Кому подойдёт</h2><p class="sub">Тем, кто продаёт свои услуги сам или небольшой командой</p></div>
+      <div class="wgrid">
+        <div class="wc"><span class="ico" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/></svg></span><div><h3>Дизайнерам</h3><p>Заявки из соцсетей, этапы проекта и предоплата</p></div></div>
+        <div class="wc"><span class="ico" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg></span><div><h3>Маркетологам</h3><p>Ежемесячные платежи и напоминания о продлении</p></div></div>
+        <div class="wc"><span class="ico" style="background:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span><div><h3>Консультантам</h3><p>От первой встречи до пакета услуг</p></div></div>
+        <div class="wc"><span class="ico" style="background:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 7l2-3h4l2 3"/></svg></span><div><h3>Фотографам</h3><p>Даты съёмок, бронь и доплата</p></div></div>
+        <div class="wc"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6"/></svg></span><div><h3>Студиям и агентствам</h3><p>Сделки по менеджерам и общая воронка</p></div></div>
+        <div class="wc"><span class="ico" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><div><h3>Разработчикам</h3><p>Оценка, оплата по этапам и поддержка</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="center"><h2 class="h2">Один тариф,<br>все возможности</h2><p class="sub">Выберите срок и число пользователей</p></div>
+    <div class="pbox">
+      <div>
+        <label>Срок</label>
+        <div class="per" role="group" aria-label="Срок подписки"><button aria-pressed="false" data-i="0">1 месяц</button><button aria-pressed="false" data-i="1">3 месяца</button><button aria-pressed="false" data-i="2">6 месяцев</button><button aria-pressed="true" data-i="3">12 месяцев</button></div>
+        <label for="seats"><span>Пользователей</span><span id="seatsv">1</span></label>
+        <input type="range" id="seats" min="1" max="15" value="1" step="1">
+      </div>
+      <div class="total">
+        <span class="free">Сейчас пилот бесплатный</span>
+        <div class="sum"><span id="sum">6 480</span><small>₽</small></div>
+        <p id="sumline">540 ₽ в месяц за пользователя, 12 месяцев</p>
+        <a class="btn btn-green" href="#start">Попасть в пилот</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding:0 0 100px">
+  <div class="wrap">
+    <div class="center"><h2 class="h2">Частые вопросы</h2></div>
+    <div class="qa">
+      <details open><summary>Чем это лучше таблицы<i></i></summary><p>В таблице клиенты, задачи и оплаты живут на разных листах. Здесь всё связано: открыли клиента и видите его сделки, договорённости и долги</p></details>
+      <details><summary>Подойдёт, если я работаю один<i></i></summary><p>Да. В личном режиме командные разделы скрыты, начать можно с одного клиента и одной задачи</p></details>
+      <details><summary>Нужно ли вносить всё вручную<i></i></summary><p>Клиентов можно загрузить из таблицы CSV. Задачи и договорённости вносятся вручную, сообщения из мессенджеров сами не подтягиваются</p></details>
+      <details><summary>Есть ли приложение для телефона<i></i></summary><p>SalesPluse открывается в браузере на телефоне и компьютере. Отдельного приложения в магазинах пока нет</p></details>
+      <details><summary>Можно ли забрать свои данные<i></i></summary><p>Да, в любой момент: выгрузка в таблицу и полная резервная копия одним файлом</p></details>
+      <details><summary>Что будет после заявки<i></i></summary><p>Мы посмотрим заявку и напишем вам, чтобы договориться о доступе. Заявка ни к чему не обязывает</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="padding:0 0 20px">
+  <div class="wrap">
+    <div class="final">
+      <div class="tile ft1" aria-hidden="true"><img src="shots/c-forecast.jpg" alt=""></div>
+      <div class="tile ft2" aria-hidden="true"><img src="shots/c-percent.jpg" alt=""></div>
+      <h2>Начните<br>с одного клиента</h2>
+      <p>Оставьте почту, мы откроем доступ к пилоту</p>
+      <form class="ff" id="form" novalidate><input type="email" id="e" placeholder="Ваш email" autocomplete="email" aria-label="Email"><button class="btn btn-green" type="submit">Попробовать бесплатно</button></form>
+      <div class="ok" id="ok" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <a class="logo" href="#" style="font-size:20px"><svg viewBox="0 0 30 30" fill="none" style="width:24px;height:24px"><rect width="30" height="30" rx="9" fill="#2f6bff"/><path d="M5 16h5l2.5-7 4.5 13 3-8h5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sales<b>Pluse</b></a>
+    <nav><a href="https://app.salespluse.ru">Войти</a><a href="#">Обработка данных</a><a href="#">Условия пилота</a></nav>
+    <span>© 2026 SalesPluse</span>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,nf=n=>Math.round(n).toLocaleString('ru-RU');
+// вкладки инструментов
+const pills=$$('.pill'),shots=$$('#scr img'),side=$('#sidelist'),mshot=$('#mshot');
+const sides=[['План дня','Ритм недели'],['Список клиентов','История и сделки'],['Воронка по этапам','Прогноз'],['Поступления','График оплат']];
+const mobile=['shots/m-today.jpg','shots/m-today.jpg','shots/m-deals.jpg','shots/m-deals.jpg'];
+let ti=0,tt;
+function tab(i,user){ti=i;pills.forEach((p,k)=>p.setAttribute('aria-selected',k===i));shots.forEach((s,k)=>s.classList.toggle('on',k===i));
+  side.innerHTML=sides[i].map((t,k)=>'<span'+(k?'':' class="on"')+'>'+t+'</span>').join('');mshot.src=mobile[i];
+  if(window.gsap&&!RM){gsap.fromTo(shots[i],{scale:1.04},{scale:1,duration:.7,ease:'power3.out'});gsap.from('#sidelist span',{x:-14,opacity:0,stagger:.08,duration:.4})}
+  clearTimeout(tt);if(!RM&&!user)tt=setTimeout(()=>tab((ti+1)%4),5000)}
+pills.forEach((p,i)=>p.onclick=()=>tab(i,true));
+// калькулятор
+const totals=[690,1890,3540,6480],months=[1,3,6,12],mword=['1 месяц','3 месяца','6 месяцев','12 месяцев'];let pidx=3,shown=6480;
+function price(){const seats=+$('#seats').value,t=totals[pidx]*seats;$('#seatsv').textContent=seats;$('#sumline').textContent=nf(totals[pidx]/months[pidx])+' ₽ в месяц за пользователя, '+mword[pidx];
+  if(window.gsap&&!RM){const o={v:shown};gsap.to(o,{v:t,duration:.5,ease:'power3.out',onUpdate:()=>$('#sum').textContent=nf(o.v)})}else $('#sum').textContent=nf(t);shown=t}
+$$('.per button').forEach(b=>b.onclick=()=>{$$('.per button').forEach(x=>x.setAttribute('aria-pressed',x===b));pidx=+b.dataset.i;price()});
+$('#seats').oninput=price;
+$('#form').onsubmit=e=>{e.preventDefault();$('#ok').textContent=$('#e').value.includes('@')?'Это макет: заявка не отправлена':'Укажите email'};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(function(){
+if(!window.gsap||RM){tab(0);return}
+gsap.registerPlugin(ScrollTrigger,SplitText);
+ScrollTrigger.clearScrollMemory('manual');
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+const mm=gsap.matchMedia();
+mm.add({desktop:'(min-width:1001px)',all:'(min-width:0px)'},ctx=>{
+  const {desktop}=ctx.conditions;
+  // первый экран
+  const h=SplitText.create('#h1',{type:'lines,words',mask:'lines'});
+  const tl=gsap.timeline({defaults:{ease:'power4.out'}});
+  tl.from(h.words,{yPercent:110,duration:1,stagger:.05})
+    .from('.hero .btn, .hero small',{y:20,opacity:0,stagger:.1,duration:.7},'-=.5')
+    .from('.tilewrap .tile',{scale:0,opacity:0,rotation:()=>gsap.utils.random(-18,18),stagger:.09,duration:.9,ease:'back.out(1.7)'},.25);
+  if(desktop){
+    $$('.tilewrap .tile').forEach((t,i)=>gsap.to(t,{y:i%2?14:-14,duration:2.6+i*.3,ease:'sine.inOut',repeat:-1,yoyo:true,delay:1.2}));
+    const hero=$('.hero'),movers=$$('.tilewrap .tile').map((el,i)=>({x:gsap.quickTo(el,'x',{duration:.9,ease:'power3'}),k:[26,-18,34,-30,22,-36][i]}));
+    const mv=e=>{const r=hero.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5;movers.forEach(m=>m.x(nx*m.k))};
+    hero.addEventListener('pointermove',mv);ctx.add(()=>()=>hero.removeEventListener('pointermove',mv));
+    gsap.to('.tilewrap',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  }
+  // инструменты и устройства
+  gsap.from('.pill',{y:30,opacity:0,stagger:.07,duration:.7,ease:'back.out(1.6)',scrollTrigger:{trigger:'.pills',start:'top 92%',once:true}});
+  gsap.from('.laptop, .lbase',{y:120,opacity:0,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'.devices',start:'top 90%',once:true}});
+  gsap.from('.phone',{y:160,opacity:0,rotation:8,duration:1.2,delay:.2,ease:'power4.out',scrollTrigger:{trigger:'.devices',start:'top 90%',once:true}});
+  ScrollTrigger.create({trigger:'.devices',start:'top 70%',once:true,onEnter:()=>tab(0)});
+  // заголовки разделов
+  $$('.h2').forEach(el=>{const s=SplitText.create(el,{type:'lines,words',mask:'lines'});gsap.from(s.words,{yPercent:110,duration:.9,stagger:.04,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+  gsap.utils.toArray('.sub').forEach(el=>gsap.from(el,{y:20,opacity:0,duration:.8,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+  // карточки
+  [['.fact','.fgrid'],['.dc','.daycards'],['.bc','.bento'],['.wc','.wgrid']].forEach(([sel,box])=>{gsap.set(sel,{y:60,opacity:0});ScrollTrigger.batch(sel,{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{y:0,opacity:1,stagger:.08,duration:.9,ease:'power3.out',overwrite:true})})});
+  $$('[data-n]').forEach(el=>{const to=+el.dataset.n;if(!to)return;const o={v:0};gsap.to(o,{v:to,duration:1.4,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v),scrollTrigger:{trigger:el,start:'top 90%',once:true}})});
+  gsap.from('.lav',{scale:.94,opacity:.4,ease:'none',scrollTrigger:{trigger:'.lav',start:'top 95%',end:'top 55%',scrub:1}});
+  gsap.from('.bc .shot',{x:60,opacity:0,duration:1,ease:'power3.out',stagger:.15,scrollTrigger:{trigger:'.bento',start:'top 75%',once:true}});
+  gsap.from('.bc .big, .minis span',{scale:0,rotation:-40,duration:.7,ease:'back.out(2.2)',stagger:.06,scrollTrigger:{trigger:'.bento',start:'top 75%',once:true}});
+  gsap.from('.pbox',{y:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.pbox',start:'top 88%',once:true}});
+  gsap.from('.qa details',{y:30,opacity:0,stagger:.06,duration:.7,scrollTrigger:{trigger:'.qa',start:'top 88%',once:true}});
+  gsap.from('.final',{scale:.92,ease:'none',scrollTrigger:{trigger:'.final',start:'top 95%',end:'top 50%',scrub:1}});
+  gsap.from('.final .tile',{scale:0,duration:.9,ease:'back.out(1.8)',stagger:.15,scrollTrigger:{trigger:'.final',start:'top 70%',once:true}});
+  // магнитные зелёные кнопки
+  if(desktop)$$('.btn-green').forEach(b=>{const xt=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}),yt=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});
+    const m=e=>{const r=b.getBoundingClientRect();xt((e.clientX-r.left-r.width/2)*.2);yt((e.clientY-r.top-r.height/2)*.3)},l=()=>{xt(0);yt(0)};
+    b.addEventListener('pointermove',m);b.addEventListener('pointerleave',l);ctx.add(()=>()=>{b.removeEventListener('pointermove',m);b.removeEventListener('pointerleave',l)})});
+});
+addEventListener('load',()=>ScrollTrigger.refresh());
+});
+})();
+</script>
+</body>
+</html>
